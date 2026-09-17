@@ -24,6 +24,21 @@ pluginManagement {
     }
     repositories {
         mavenLocal()
+        mavenCentral()
+	maven {url = uri("https://mirror.abrha.net/repository/maven/")}
+        maven {url = uri("https://maven.aliyun.com/repository/gradle-plugin")}
+        maven {url = uri("https://maven.aliyun.com/repository/central")}
+        maven {url = uri("https://maven.aliyun.com/repository/google")}
+        maven {url = uri("https://maven.aliyun.com/repository/public")}
+        maven {url = uri("https://maven.aliyun.com/repository/apache-snapshots")}
+
+        maven { url = uri("https://maven.devneeds.ir") }
+        maven { url = uri("https://gradle.iranrepo.ir") }
+        maven { url = uri("https://gradle.jamko.ir") }
+        maven { url = uri("https://en-mirror.ir") }
+        maven { url = uri("https://archive.ito.gov.ir/gradle/maven-plugin/") }
+
+        mavenLocal()
         gradlePluginPortal()
         mavenCentral()
     }
@@ -32,9 +47,27 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         mavenLocal()
-        google()
         mavenCentral()
+	maven {url = uri("https://mirror.abrha.net/repository/maven/")}
+	maven { url = uri("https://maven.myket.ir/") }
+        maven {url = uri("https://maven.aliyun.com/repository/gradle-plugin")}
+        maven {url = uri("https://maven.aliyun.com/repository/central")}
+        maven {url = uri("https://maven.aliyun.com/repository/google")}
+        maven {url = uri("https://maven.aliyun.com/repository/public")}
+        maven {url = uri("https://maven.aliyun.com/repository/apache-snapshots")}
+
+
+        maven { url = uri("https://maven.devneeds.ir") }
+        maven { url = uri("https://gradle.iranrepo.ir") }
+        maven { url = uri("https://gradle.jamko.ir") }
+        maven { url = uri("https://en-mirror.ir") }
+        maven { url = uri("https://archive.ito.gov.ir/gradle/maven-plugin/") }
+
         gradlePluginPortal()
+        mavenCentral()
+        google()
+
+
     }
     versionCatalogs {
         create("libs") {
