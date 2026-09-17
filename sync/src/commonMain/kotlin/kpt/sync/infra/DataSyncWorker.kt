@@ -17,8 +17,6 @@ import io.github.mobilebytelabs.worker.WorkerContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kpt.core.data.demo.currency.CurrencyRepository
-import kpt.core.data.demo.economic.MacroIndicatorsRepository
 import kpt.core.data.infra.Synchronizer
 import kpt.core.datastore.infra.ChangeListVersions
 import kpt.core.datastore.infra.SyncStatePersister
@@ -39,10 +37,6 @@ import kpt.core.datastore.infra.SyncStatePersister
  */
 public class DataSyncWorker(
     context: WorkerContext,
-    // demo:begin
-    private val currencyRepository: CurrencyRepository,
-    private val macroIndicatorsRepository: MacroIndicatorsRepository,
-    // demo:end
     private val persister: SyncStatePersister,
 ) : CoroutineWorker(context), Synchronizer {
 
@@ -58,17 +52,6 @@ public class DataSyncWorker(
 
     override suspend fun doWork(): WorkResult {
         workingVersions = persister.read()
-        // demo:begin
-        val ok = runCatching {
-            coroutineScope {
-                listOf(
-                    async { currencyRepository.syncWith(this@DataSyncWorker) },
-                    async { macroIndicatorsRepository.syncWith(this@DataSyncWorker) },
-                ).awaitAll().all { it }
-            }
-        }.getOrDefault(false)
-        if (!ok) return WorkResult.retry()
-        // demo:end
         persister.write(workingVersions)
         return WorkResult.success()
     }

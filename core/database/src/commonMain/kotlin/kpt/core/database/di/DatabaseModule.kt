@@ -11,7 +11,6 @@ package kpt.core.database.di
 
 import kpt.core.base.security.FieldEncryptor
 import kpt.core.database.AppDatabase
-import kpt.core.database.demo.currency.converter.ChargeTypeConverters
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -38,20 +37,6 @@ val DatabaseModule = module {
     includes(platformModule)
     // infra (framework) — always kept
     single { get<AppDatabase>().bookkeeperDao }
-    // demo:begin — customizer --clean strips the demo converters install + demo DAO providers
-    single(createdAtStart = true) {
-        ChargeTypeConverters.install(get<FieldEncryptor>())
-        ChargeTypeConvertersInstalled
-    }
-    single { get<AppDatabase>().exchangeRatesDao }
-    single { get<AppDatabase>().coinMarketDao }
-    single { get<AppDatabase>().coinDetailDao }
-    single { get<AppDatabase>().rateHistoryDao }
-    single { get<AppDatabase>().loanDao }
-    single { get<AppDatabase>().billReminderDao }
-    single { get<AppDatabase>().alertDao }
-    single { get<AppDatabase>().interestRateSeriesDao }
-    // demo:end
 }
 
 /**

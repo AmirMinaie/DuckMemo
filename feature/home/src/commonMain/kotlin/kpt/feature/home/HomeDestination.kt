@@ -28,19 +28,6 @@ fun NavController.navigateToHome(navOptions: NavOptions? = null) {
 
 fun NavGraphBuilder.homeGraph(
     onSettingsClick: () -> Unit,
-    // demo:begin
-    onNavigateToLoans: () -> Unit,
-    onNavigateToBills: () -> Unit,
-    onNavigateToRates: () -> Unit,
-    onNavigateToExchangeRates: () -> Unit,
-    onNavigateToRateHistory: () -> Unit,
-    onNavigateToMacro: () -> Unit,
-    onNavigateToEmi: () -> Unit,
-    onNavigateToAffordability: () -> Unit,
-    onNavigateToAmortization: () -> Unit,
-    onNavigateToLoanComparison: () -> Unit,
-    onNavigateToLoanCalcWizard: () -> Unit,
-    // demo:end
 ) {
     navigation<HomeDestination>(
         startDestination = HomeRoute,
@@ -48,19 +35,6 @@ fun NavGraphBuilder.homeGraph(
         composableWithStayTransitions<HomeRoute> {
             HomeScreen(
                 onSettingsClick = onSettingsClick,
-                // demo:begin
-                onNavigateToLoans = onNavigateToLoans,
-                onNavigateToBills = onNavigateToBills,
-                onNavigateToRates = onNavigateToRates,
-                onNavigateToExchangeRates = onNavigateToExchangeRates,
-                onNavigateToRateHistory = onNavigateToRateHistory,
-                onNavigateToMacro = onNavigateToMacro,
-                onNavigateToEmi = onNavigateToEmi,
-                onNavigateToAffordability = onNavigateToAffordability,
-                onNavigateToAmortization = onNavigateToAmortization,
-                onNavigateToLoanComparison = onNavigateToLoanComparison,
-                onNavigateToLoanCalcWizard = onNavigateToLoanCalcWizard,
-                // demo:end
             )
         }
     }

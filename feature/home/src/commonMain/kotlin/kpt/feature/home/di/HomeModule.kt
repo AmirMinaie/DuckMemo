@@ -8,13 +8,6 @@
  * See See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
  */
 package kpt.feature.home.di
-
-import kpt.feature.home.demo.ui.HomeViewModel
-import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
-val HomeModule = module {
-    // demo:begin
-    viewModelOf(::HomeViewModel)
-    // demo:end
-}
+val HomeModule = module {}

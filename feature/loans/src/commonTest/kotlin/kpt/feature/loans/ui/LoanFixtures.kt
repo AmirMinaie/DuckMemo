@@ -10,8 +10,6 @@
 package kpt.feature.loans.ui
 
 import kotlinx.datetime.LocalDate
-import kpt.core.model.demo.banking.Loan
-import kpt.core.model.demo.banking.LoanKind
 
 internal fun sampleLoan(
     id: String,

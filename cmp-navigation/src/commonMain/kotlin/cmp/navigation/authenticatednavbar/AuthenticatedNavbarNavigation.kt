@@ -26,36 +26,10 @@ internal fun NavController.navigateToAuthenticatedNavBar(navOptions: NavOptions?
 
 internal fun NavGraphBuilder.authenticatedNavbarGraph(
     navigateToSettingsScreen: () -> Unit,
-    // demo:begin
-    navigateToLoans: () -> Unit,
-    navigateToBills: () -> Unit,
-    navigateToRates: () -> Unit,
-    navigateToExchangeRates: () -> Unit,
-    navigateToRateHistory: () -> Unit,
-    navigateToMacro: () -> Unit,
-    navigateToEmi: () -> Unit,
-    navigateToAffordability: () -> Unit,
-    navigateToAmortization: () -> Unit,
-    navigateToLoanComparison: () -> Unit,
-    navigateToLoanCalcWizard: () -> Unit,
-    // demo:end
 ) {
     composableWithStayTransitions<AuthenticatedNavbarRoute> {
         AuthenticatedNavbarNavigationScreen(
             navigateToSettingsScreen = navigateToSettingsScreen,
-            // demo:begin
-            navigateToLoans = navigateToLoans,
-            navigateToBills = navigateToBills,
-            navigateToRates = navigateToRates,
-            navigateToExchangeRates = navigateToExchangeRates,
-            navigateToRateHistory = navigateToRateHistory,
-            navigateToMacro = navigateToMacro,
-            navigateToEmi = navigateToEmi,
-            navigateToAffordability = navigateToAffordability,
-            navigateToAmortization = navigateToAmortization,
-            navigateToLoanComparison = navigateToLoanComparison,
-            navigateToLoanCalcWizard = navigateToLoanCalcWizard,
-            // demo:end
         )
     }
 }

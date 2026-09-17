@@ -43,7 +43,6 @@ import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.common.formatGrouped
 import kpt.core.designsystem.component.AmountDisplay
 import kpt.core.designsystem.theme.spacing
-import kpt.core.model.demo.banking.LoanCalcScenario
 import kpt.feature.calculators.generated.resources.Res
 import kpt.feature.calculators.generated.resources.screens_calc_wizard_back_cd
 import kpt.feature.calculators.generated.resources.screens_calc_wizard_button_back

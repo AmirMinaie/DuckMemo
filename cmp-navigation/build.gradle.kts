@@ -33,18 +33,6 @@ kotlin {
             implementation(projects.feature.home)
             implementation(projects.feature.profile)
             implementation(projects.feature.settings)
-            // demo:begin — customizer --clean strips these demo feature dependencies
-            implementation(projects.feature.currencyRates)
-            implementation(projects.feature.emiCalculator)
-            implementation(projects.feature.bills)
-            implementation(projects.feature.loans)
-            implementation(projects.feature.amortization)
-            implementation(projects.feature.rates)
-            implementation(projects.feature.calculators)
-            implementation(projects.feature.macro)
-            implementation(projects.feature.crypto)
-            implementation(projects.feature.showcase)
-            // demo:end
             implementation(projects.sync)
 
             // put your multiplatform dependencies here

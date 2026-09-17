@@ -47,19 +47,6 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 internal fun AuthenticatedNavbarNavigationScreen(
     navigateToSettingsScreen: () -> Unit,
-    // demo:begin
-    navigateToLoans: () -> Unit,
-    navigateToBills: () -> Unit,
-    navigateToRates: () -> Unit,
-    navigateToExchangeRates: () -> Unit,
-    navigateToRateHistory: () -> Unit,
-    navigateToMacro: () -> Unit,
-    navigateToEmi: () -> Unit,
-    navigateToAffordability: () -> Unit,
-    navigateToAmortization: () -> Unit,
-    navigateToLoanComparison: () -> Unit,
-    navigateToLoanCalcWizard: () -> Unit,
-    // demo:end
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberKptNavController(
         name = "AuthenticatedNavbarScreen",
@@ -92,19 +79,6 @@ internal fun AuthenticatedNavbarNavigationScreen(
         navController = navController,
         modifier = modifier,
         navigateToSettingsScreen = navigateToSettingsScreen,
-        // demo:begin
-        navigateToLoans = navigateToLoans,
-        navigateToBills = navigateToBills,
-        navigateToRates = navigateToRates,
-        navigateToExchangeRates = navigateToExchangeRates,
-        navigateToRateHistory = navigateToRateHistory,
-        navigateToMacro = navigateToMacro,
-        navigateToEmi = navigateToEmi,
-        navigateToAffordability = navigateToAffordability,
-        navigateToAmortization = navigateToAmortization,
-        navigateToLoanComparison = navigateToLoanComparison,
-        navigateToLoanCalcWizard = navigateToLoanCalcWizard,
-        // demo:end
         onAction = remember(viewModel) {
             { viewModel.trySendAction(it) }
         },
@@ -115,19 +89,6 @@ internal fun AuthenticatedNavbarNavigationScreen(
 internal fun AuthenticatedNavbarNavigationScreenContent(
     navController: NavHostController,
     navigateToSettingsScreen: () -> Unit,
-    // demo:begin
-    navigateToLoans: () -> Unit,
-    navigateToBills: () -> Unit,
-    navigateToRates: () -> Unit,
-    navigateToExchangeRates: () -> Unit,
-    navigateToRateHistory: () -> Unit,
-    navigateToMacro: () -> Unit,
-    navigateToEmi: () -> Unit,
-    navigateToAffordability: () -> Unit,
-    navigateToAmortization: () -> Unit,
-    navigateToLoanComparison: () -> Unit,
-    navigateToLoanCalcWizard: () -> Unit,
-    // demo:end
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onAction: (AuthenticatedNavBarAction) -> Unit,
@@ -183,19 +144,6 @@ internal fun AuthenticatedNavbarNavigationScreenContent(
             // TOP LEVEL DESTINATIONS
             homeGraph(
                 onSettingsClick = navigateToSettingsScreen,
-                // demo:begin
-                onNavigateToLoans = navigateToLoans,
-                onNavigateToBills = navigateToBills,
-                onNavigateToRates = navigateToRates,
-                onNavigateToExchangeRates = navigateToExchangeRates,
-                onNavigateToRateHistory = navigateToRateHistory,
-                onNavigateToMacro = navigateToMacro,
-                onNavigateToEmi = navigateToEmi,
-                onNavigateToAffordability = navigateToAffordability,
-                onNavigateToAmortization = navigateToAmortization,
-                onNavigateToLoanComparison = navigateToLoanComparison,
-                onNavigateToLoanCalcWizard = navigateToLoanCalcWizard,
-                // demo:end
             )
 
             profileDestination()

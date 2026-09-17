@@ -66,7 +66,7 @@ DEMO_PKGS=$(echo "$DEMO_FEATURES" | tr -d '-' | paste -sd'|' -)
 say "strip 'import kpt.core.*.demo.*' + demo-feature imports from surviving .kt files"
 if [ "$APPLY" -eq 1 ]; then
   find . -name '*.kt' -not -path '*/build/*' -print0 | while IFS= read -r -d '' f; do
-    sed -i '' -E \
+    sed -i -E \
       -e '/^import kpt\.core\.[a-z]+\.demo\./d' \
       -e '/^import kpt\.feature\.[a-z]+\.demo\./d' \
       -e "/^import kpt\\.feature\\.(${DEMO_PKGS})[.]/d" \
@@ -96,7 +96,7 @@ done <<< "$DEMO_FEATURES"
 DB="core/database/src/commonMain/kotlin/kpt/core/database/AppDatabase.kt"
 if [ -f "$DB" ]; then
   say "reset $DB VERSION → 1"
-  [ "$APPLY" -eq 1 ] && sed -i '' 's/const val VERSION = [0-9][0-9]*/const val VERSION = 1/' "$DB"
+  [ "$APPLY" -eq 1 ] && sed -i 's/const val VERSION = [0-9][0-9]*/const val VERSION = 1/' "$DB"
 fi
 
 # ── 7. Formatter pass to drop the now-unused demo imports left by the block strip ─────

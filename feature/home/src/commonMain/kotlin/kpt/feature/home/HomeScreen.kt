@@ -26,7 +26,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import kpt.feature.home.demo.HomeDashboard
 import kpt.feature.home.generated.resources.Res
 import kpt.feature.home.generated.resources.screens_home_app_title
 import kpt.feature.home.generated.resources.screens_home_settings_cd
@@ -45,19 +44,6 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun HomeScreen(
     onSettingsClick: () -> Unit,
-    // demo:begin
-    onNavigateToLoans: () -> Unit,
-    onNavigateToBills: () -> Unit,
-    onNavigateToRates: () -> Unit,
-    onNavigateToExchangeRates: () -> Unit,
-    onNavigateToRateHistory: () -> Unit,
-    onNavigateToMacro: () -> Unit,
-    onNavigateToEmi: () -> Unit,
-    onNavigateToAffordability: () -> Unit,
-    onNavigateToAmortization: () -> Unit,
-    onNavigateToLoanComparison: () -> Unit,
-    onNavigateToLoanCalcWizard: () -> Unit,
-    // demo:end
 ) {
     Scaffold(
         topBar = {
@@ -88,21 +74,6 @@ internal fun HomeScreen(
         containerColor = MaterialTheme.colorScheme.background,
     ) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-            // demo:begin
-            HomeDashboard(
-                onNavigateToLoans = onNavigateToLoans,
-                onNavigateToBills = onNavigateToBills,
-                onNavigateToRates = onNavigateToRates,
-                onNavigateToExchangeRates = onNavigateToExchangeRates,
-                onNavigateToRateHistory = onNavigateToRateHistory,
-                onNavigateToMacro = onNavigateToMacro,
-                onNavigateToEmi = onNavigateToEmi,
-                onNavigateToAffordability = onNavigateToAffordability,
-                onNavigateToAmortization = onNavigateToAmortization,
-                onNavigateToLoanComparison = onNavigateToLoanComparison,
-                onNavigateToLoanCalcWizard = onNavigateToLoanCalcWizard,
-            )
-            // demo:end
         }
     }
 }

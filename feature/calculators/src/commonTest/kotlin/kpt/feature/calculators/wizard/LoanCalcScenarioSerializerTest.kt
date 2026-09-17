@@ -10,7 +10,6 @@
 package kpt.feature.calculators.wizard
 
 import kotlinx.serialization.json.Json
-import kpt.core.model.demo.banking.LoanCalcScenario
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
