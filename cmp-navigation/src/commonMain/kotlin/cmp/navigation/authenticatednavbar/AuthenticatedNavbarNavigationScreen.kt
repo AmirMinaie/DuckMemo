@@ -1,12 +1,3 @@
-/*
- * Copyright 2025 Mifos Initiative
- *
- * This Source Code Form is subject to the terms of the Mozilla Public
- * License, v. 2.0. If a copy of the MPL was not distributed with this
- * file, You can obtain one at https://mozilla.org/MPL/2.0/.
- *
- * See See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
- */
 package cmp.navigation.authenticatednavbar
 
 import androidx.compose.foundation.layout.WindowInsets
@@ -31,17 +22,25 @@ import cmp.navigation.ui.KptRootScaffold
 import cmp.navigation.ui.ScaffoldNavigationData
 import cmp.navigation.ui.logDestinationChanged
 import cmp.navigation.ui.rememberKptNavController
-import kotlinx.collections.immutable.persistentListOf
 import kpt.core.base.analytics.rememberAnalyticsHelper
 import kpt.core.base.designsystem.theme.motion
 import kpt.core.base.ui.effects.EventsEffect
 import kpt.core.base.ui.util.RootTransitionProviders
 import kpt.core.ui.NavigationItem
+import kpt.feature.flashcard.list.details.flashcardViewDestination
+import kpt.feature.flashcard.list.details.navigateToFlashcardView
+import kpt.feature.flashcard.list.flashcardDestination
+import kpt.feature.flashcard.list.navigateToflashcard
+import kpt.feature.flashcard.wizard.navigation.flashcardWizardDestination
+import kpt.feature.flashcard.wizard.navigation.navigateToFlashcardWizard
+import kpt.feature.flashcard.review.navigation.navigateToReview
+import kpt.feature.flashcard.review.navigation.reviewDestination
 import kpt.feature.home.HomeDestination
 import kpt.feature.home.homeGraph
 import kpt.feature.home.navigateToHome
 import kpt.feature.profile.navigateToProfile
 import kpt.feature.profile.profileDestination
+import kotlinx.collections.immutable.persistentListOf
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -59,15 +58,25 @@ internal fun AuthenticatedNavbarNavigationScreen(
         navController.apply {
             when (event) {
                 AuthenticatedNavBarEvent.NavigateToHomeScreen -> {
-                    analyticsHelper.logDestinationChanged(event.tab.startDestinationRoute)
-                    navigateToTabOrRoot(tabToNavigateTo = event.tab) {
+                    analyticsHelper.logDestinationChanged(
+                        event.tab.startDestinationRoute,
+                    )
+
+                    navigateToTabOrRoot(
+                        tabToNavigateTo = event.tab,
+                    ) {
                         navigateToHome(navOptions = it)
                     }
                 }
 
                 AuthenticatedNavBarEvent.NavigateToProfileScreen -> {
-                    analyticsHelper.logDestinationChanged(event.tab.startDestinationRoute)
-                    navigateToTabOrRoot(tabToNavigateTo = event.tab) {
+                    analyticsHelper.logDestinationChanged(
+                        event.tab.startDestinationRoute,
+                    )
+
+                    navigateToTabOrRoot(
+                        tabToNavigateTo = event.tab,
+                    ) {
                         navigateToProfile(navOptions = it)
                     }
                 }
@@ -90,12 +99,27 @@ internal fun AuthenticatedNavbarNavigationScreenContent(
     navController: NavHostController,
     navigateToSettingsScreen: () -> Unit,
     modifier: Modifier = Modifier,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    snackbarHostState: SnackbarHostState = remember {
+        SnackbarHostState()
+    },
     onAction: (AuthenticatedNavBarAction) -> Unit,
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
+
+    // Shared navigation for the Review tab and Home's Start Review action.
+    val navigateToReviewTab: () -> Unit = {
+        navController.navigateToTabOrRoot(
+            tabToNavigateTo = AuthenticatedNavBarTabItem.ReviewTab,
+        ) { options ->
+            navController.navigateToReview(
+                navOptions = options,
+            )
+        }
+    }
+
     val navigationItems = persistentListOf<NavigationItem>(
         AuthenticatedNavBarTabItem.HomeTab,
+        AuthenticatedNavBarTabItem.FlashcardsTab,
         AuthenticatedNavBarTabItem.ProfileTab,
     )
 
@@ -103,49 +127,117 @@ internal fun AuthenticatedNavbarNavigationScreenContent(
         contentWindowInsets = WindowInsets(0.dp),
         navigationData = ScaffoldNavigationData(
             navigationItems = navigationItems,
+
             selectedNavigationItem = navigationItems.find {
-                navBackStackEntry.isCurrentRoute(route = it.graphRoute)
+                navBackStackEntry.isCurrentRoute(
+                    route = it.graphRoute,
+                )
             },
+
             onNavigationClick = { navigationItem ->
                 when (navigationItem) {
                     is AuthenticatedNavBarTabItem.HomeTab -> {
-                        onAction(AuthenticatedNavBarAction.HomeTabClick)
+                        onAction(
+                            AuthenticatedNavBarAction.HomeTabClick,
+                        )
+                    }
+
+                    is AuthenticatedNavBarTabItem.FlashcardsTab -> {
+                        navController.apply {
+                            navigateToTabOrRoot(
+                                tabToNavigateTo = navigationItem,
+                            ) {
+                                navigateToflashcard(
+                                    navOptions = it,
+                                )
+                            }
+                        }
                     }
 
                     is AuthenticatedNavBarTabItem.ProfileTab -> {
-                        onAction(AuthenticatedNavBarAction.SettingsTabClick)
+                        onAction(
+                            AuthenticatedNavBarAction.SettingsTabClick,
+                        )
                     }
                 }
             },
+
             shouldShowNavigation = navigationItems.any {
-                navBackStackEntry.isCurrentRoute(route = it.startDestinationRoute)
+                navBackStackEntry.isCurrentRoute(
+                    route = it.startDestinationRoute,
+                )
             },
         ),
+
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            SnackbarHost(
+                hostState = snackbarHostState,
+            )
         },
+
         modifier = modifier,
     ) {
-        // Because this Scaffold has a bottom navigation bar, the NavHost will:
-        // - consume the vertical navigation bar insets.
-        // - consume the IME insets.
-        // Snapshot motion tokens once so the non-Composable enterTransition lambdas capture
-        // theme-resolved values rather than the hardcoded fallbacks.
+        // The Scaffold handles the bottom navigation and IME insets.
+        // Resolve motion tokens from the current theme.
         val motion = MaterialTheme.motion
+
         NavHost(
             navController = navController,
             startDestination = HomeDestination,
-            // Sibling navigation (bottom-nav tab switch) uses M3 fade-through pattern.
+
+            // Bottom-tab navigation uses the Material 3 fade-through pattern.
             enterTransition = RootTransitionProviders.Kpt.Enter.fadeThrough(motion),
             exitTransition = RootTransitionProviders.Kpt.Exit.fadeThrough(motion),
             popEnterTransition = RootTransitionProviders.Kpt.Enter.fadeThrough(motion),
             popExitTransition = RootTransitionProviders.Kpt.Exit.fadeThrough(motion),
         ) {
-            // TOP LEVEL DESTINATIONS
+            // Home
             homeGraph(
                 onSettingsClick = navigateToSettingsScreen,
+                onStartReview = navigateToReviewTab,
             )
 
+            // Flashcard list
+            flashcardDestination(
+                onAddFlashcardClick = {
+                    navController.navigateToFlashcardWizard()
+                },
+
+                onEditFlashcardClick = { flashcardId ->
+                    navController.navigateToFlashcardWizard(
+                        flashcardId,
+                    )
+                },
+
+                onViewFlashcardClick = { flashcardId ->
+                    navController.navigateToFlashcardView(
+                        flashcardId,
+                    )
+                },
+            )
+
+            // Flashcard creation and editing
+            flashcardWizardDestination(
+                onBackClick = {
+                    navController.popBackStack()
+                },
+            )
+
+            // Flashcard details
+            flashcardViewDestination(
+                onBackClick = {
+                    navController.popBackStack()
+                },
+            )
+
+            // Review
+            reviewDestination(
+                onBack = {
+                    navController.popBackStack()
+                },
+            )
+
+            // Profile
             profileDestination()
         }
     }
@@ -158,13 +250,19 @@ private fun NavController.navigateToTabOrRoot(
     if (tabToNavigateTo.startDestinationRoute == currentDestination?.route) {
         return
     } else if (currentDestination?.parent?.route == tabToNavigateTo.graphRoute) {
-        popBackStack(route = tabToNavigateTo.startDestinationRoute, inclusive = false)
+        popBackStack(
+            route = tabToNavigateTo.startDestinationRoute,
+            inclusive = false,
+        )
     } else {
         navigate(
             navOptions {
-                popUpTo(graph.findStartDestination().id) {
+                popUpTo(
+                    graph.findStartDestination().id,
+                ) {
                     saveState = true
                 }
+
                 launchSingleTop = true
                 restoreState = true
             },
@@ -172,7 +270,8 @@ private fun NavController.navigateToTabOrRoot(
     }
 }
 
-private fun NavBackStackEntry?.isCurrentRoute(route: String): Boolean = this
-    ?.destination
-    ?.hierarchy
-    ?.any { it.route == route } == true
+private fun NavBackStackEntry?.isCurrentRoute(
+    route: String,
+): Boolean = this?.destination?.hierarchy?.any {
+    it.route == route
+} == true

@@ -37,6 +37,12 @@ val DatabaseModule = module {
     includes(platformModule)
     // infra (framework) — always kept
     single { get<AppDatabase>().bookkeeperDao }
+    single { get<AppDatabase>().flashcardDao}
+    single { get<AppDatabase>().constantDao }
+    single { get<AppDatabase>().fileFlashcardDao }
+    single { get<AppDatabase>().reviewFlashcardDao }
+    single { get<AppDatabase>().reviewSessionDao }
+    single { get<AppDatabase>().fileDao }
 }
 
 /**

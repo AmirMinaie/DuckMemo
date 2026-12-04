@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- General Flashcards -->
+    <string name="flashcards">Flashcards</string>
+    <string name="flashcard_review_quality">★ %1$d</string>
+    <string name="flashcard_example">Example: %1$s</string>
+    <string name="flashcard_collocation">Collocation: %1$s</string>
+    <string name="flashcard_edit">Edit card</string>
+    <string name="flashcard_delete">Delete card</string>
+
+    <!-- Flashcard - Basic Information -->
+    <string name="screens_home_flashcard_basic_information">Basic Information</string>
+    <string name="screens_home_flashcard_card_type">Card Type</string>
+    <string name="screens_home_flashcard_part_of_speech">Part of Speech</string>
+    <string name="screens_home_flashcard_past">Past</string>
+    <string name="screens_home_flashcard_past_participle">Past Participle</string>
+
+    <!-- Flashcard - Content -->
+    <string name="screens_home_flashcard_definition">Definition</string>
+    <string name="screens_home_flashcard_example">Example</string>
+    <string name="screens_home_flashcard_collocation">Collocation</string>
+    <string name="screens_home_flashcard_collocation_label">Collocation</string>
+    <string name="screens_home_flashcard_collocation_required">Collocation is required.</string>
+
+    <!-- Flashcard - Review and Schedule -->
+    <string name="screens_home_flashcard_review_schedule">Review &amp; Schedule</string>
+    <string name="screens_home_flashcard_review_count">Review Count</string>
+    <string name="screens_home_flashcard_last_review">Last Review</string>
+    <string name="screens_home_flashcard_next_review">Next Review</string>
+    <string name="screens_home_flashcard_overall_score">Overall Score</string>
+    <string name="screens_home_flashcard_not_reviewed_yet">This flashcard has not been reviewed yet.</string>
+
+    <!-- Flashcard - Sounds -->
+    <string name="screens_home_flashcard_sounds">Sounds</string>
+    <string name="screens_home_flashcard_no_sounds">No sounds added.</string>
+    <string name="screens_home_flashcard_audio_playback_unavailable">Audio playback is unavailable.</string>
+
+    <!-- Sound Section -->
+    <string name="screens_home_sound_section_title">Songs</string>
+    <string name="screens_home_sound_add_content_description">Add sound</string>
+    <string name="screens_home_sound_add_button">Add Sound</string>
+    <string name="screens_home_sound_empty_message">No sounds added yet.</string>
+    <string name="screens_home_sound_delete_title">Delete song?</string>
+    <string name="screens_home_sound_delete_confirmation">Are you sure you want to delete \"%1$s\"? This action cannot be undone.</string>
+    <string name="screens_home_sound_delete_button">Delete</string>
+    <string name="screens_home_sound_cancel_button">Cancel</string>
+
+    <!-- Basic Information Form -->
+    <string name="screens_home_basic_title">Basic Information</string>
+    <string name="screens_home_basic_paste_json">Paste JSON</string>
+    <string name="screens_home_basic_paste">Paste</string>
+    <string name="screens_home_basic_title_label">Title</string>
+    <string name="screens_home_basic_pronunciation_label">Pronunciation</string>
+    <string name="screens_home_basic_past_tense_label">Past Tense</string>
+    <string name="screens_home_basic_past_participle_label">Past Participle</string>
+    <string name="screens_home_basic_type_label">Type</string>
+    <string name="screens_home_basic_type_placeholder">Select type</string>
+    <string name="screens_home_basic_part_of_speech_label">Part of Speech</string>
+    <string name="screens_home_basic_part_of_speech_placeholder">Select Part of Speech</string>
+
+    <!-- Add Sound Dialog -->
+    <string name="screens_home_flashcard_add_sound">Add Sound</string>
+    <string name="screens_home_flashcard_add_sound_description">Add a sound using a URL, import a JSON list, or extract MP3 links from a dictionary page.</string>
+    <string name="screens_home_flashcard_add_sounds">Add Sounds</string>
+    <string name="screens_home_flashcard_cancel">Cancel</string>
+
+    <!-- Sound Input Modes -->
+    <string name="screens_home_flashcard_single_sound">Single Sound</string>
+    <string name="screens_home_flashcard_json_list">JSON List</string>
+    <string name="screens_home_flashcard_extract_from_url">Extract from URL</string>
+
+    <!-- Single Sound Form -->
+    <string name="screens_home_flashcard_title_label">Title</string>
+    <string name="screens_home_flashcard_title_placeholder">Example: English Lesson 1</string>
+    <string name="screens_home_flashcard_title_required">Title is required.</string>
+    <string name="screens_home_flashcard_url_label">Audio URL</string>
+    <string name="screens_home_flashcard_url_placeholder">https://example.com/audio.mp3</string>
+    <string name="screens_home_flashcard_url_required">Audio URL is required.</string>
+
+    <!-- JSON Import -->
+    <string name="screens_home_flashcard_import_json_title">Import sounds from JSON</string>
+    <string name="screens_home_flashcard_import_json_description">Paste a JSON array containing title and URL.</string>
+    <string name="screens_home_flashcard_paste_json_cd">Paste JSON from clipboard</string>
+    <string name="screens_home_flashcard_paste">Paste</string>
+    <string name="screens_home_flashcard_json_label">JSON</string>
+    <string name="screens_home_flashcard_json_placeholder">[
+  {
+    \"title\": \"Song 1\",
+    \"url\": \"https://example.com/song1.mp3\"
+  },
+  {
+    \"title\": \"Song 2\",
+    \"url\": \"https://example.com/song2.mp3\"
+  }
+]</string>
+    <string name="screens_home_flashcard_json_invalid_error">Enter a valid JSON array containing title and URL.</string>
+    <string name="screens_home_flashcard_json_expected_format">Expected: [{\"title\":\"...\", \"url\":\"...\"}]</string>
+
+    <!-- Dictionary Page URL Extraction -->
+    <string name="screens_home_flashcard_dictionary_page_url_label">Dictionary page URL</string>
+    <string name="screens_home_flashcard_dictionary_page_url_placeholder">https://dictionary.cambridge.org/dictionary/english/improve</string>
+    <string name="screens_home_flashcard_dictionary_url_required">Enter a dictionary page URL.</string>
+    <string name="screens_home_flashcard_extracted_links_description">Extracted links will be converted to JSON for review.</string>
+    <string name="screens_home_flashcard_no_mp3_links_found">No MP3 links were found.</string>
+    <string name="screens_home_flashcard_extract_mp3_failed">Failed to extract MP3 links.</string>
+
+    <!-- Sound Extraction Actions -->
+    <string name="screens_home_flashcard_extract_mp3_links">Extract MP3 Links</string>
+    <string name="screens_home_flashcard_extracting">Extracting...</string>
+
+    <!-- Flashcard View Screen -->
+    <string name="screens_home_flashcard_title">Flashcard</string>
+    <string name="screens_home_navigation_back">Back</string>
+
+    <!-- Flashcard Wizard - Messages -->
+    <string name="screens_home_flashcard_wizard_created_successfully">Flashcard created successfully</string>
+    <string name="screens_home_flashcard_wizard_updated_successfully">Flashcard updated successfully</string>
+    <string name="screens_home_flashcard_wizard_save_failed">Failed to save flashcard</string>
+    <string name="screens_home_flashcard_wizard_copy_example">Copy example</string>
+
+    <!-- Flashcard Wizard - Titles -->
+    <string name="screens_home_flashcard_wizard_add_title">Add Flashcard</string>
+    <string name="screens_home_flashcard_wizard_edit_title">Edit Flashcard</string>
+    <string name="screens_home_flashcard_wizard_title">%1$s • %2$s</string>
+
+    <!-- Flashcard Wizard - Steps -->
+    <string name="screens_home_flashcard_wizard_step_basic">BASIC</string>
+    <string name="screens_home_flashcard_wizard_step_definition">DEFINITION</string>
+    <string name="screens_home_flashcard_wizard_step_example">EXAMPLE</string>
+    <string name="screens_home_flashcard_wizard_step_collocation">COLLOCATION</string>
+    <string name="screens_home_flashcard_wizard_step_sound">SOUND</string>
+    <string name="screens_home_flashcard_wizard_step_preview">PREVIEW</string>
+
+    <!-- Flashcard Wizard - Actions -->
+    <string name="screens_home_flashcard_wizard_add_another">Add another</string>
+    <string name="screens_home_flashcard_wizard_done">Done</string>
+    <string name="screens_home_flashcard_wizard_back">Back</string>
+    <string name="screens_home_flashcard_wizard_create">Create</string>
+    <string name="screens_home_flashcard_wizard_update">Update</string>
+    <string name="screens_home_flashcard_wizard_next">Next</string>
+
+    <!-- Flashcard Wizard - Validation Errors -->
+    <string name="screens_home_flashcard_validation_title_required">Title is required.</string>
+    <string name="screens_home_flashcard_validation_pronunciation_required">Pronunciation is required.</string>
+    <string name="screens_home_flashcard_validation_past_tense_required">Past tense is required.</string>
+    <string name="screens_home_flashcard_validation_past_participle_required">Past participle is required.</string>
+    <string name="screens_home_flashcard_validation_part_of_speech_required">Part of speech is required.</string>
+    <string name="screens_home_flashcard_validation_type_required">Type is required.</string>
+    <string name="screens_home_flashcard_validation_definition_required">Definition is required.</string>
+    <string name="screens_home_flashcard_validation_example_required">Example is required.</string>
+    <string name="screens_home_flashcard_validation_collocation_required">Collocation is required.</string>
+    <string name="screens_home_flashcard_validation_sounds_download_required">All sounds must be downloaded.</string>
+
+
+    <!-- Flashcard Filters -->
+    <string name="screens_home_flashcard_filter_all">All</string>
+    <string name="screens_home_flashcard_filter_words">Words</string>
+    <string name="screens_home_flashcard_filter_grammar">Grammar</string>
+    <string name="screens_home_flashcard_filter_due">Due</string>
+    <string name="screens_home_flashcard_filter_added_today">Added Today</string>
+    <string name="screens_home_flashcard_filter_tomorrow">Tomorrow</string>
+
+    <!-- Flashcard Search -->
+    <string name="screens_home_flashcard_search_placeholder">Search flashcards</string>
+    <string name="screens_home_flashcard_search_menu_title">Search in</string>
+
+    <!-- Flashcard Search Scope -->
+    <string name="screens_home_flashcard_search_scope_all_fields">All fields</string>
+    <string name="screens_home_flashcard_search_scope_title">Title</string>
+    <string name="screens_home_flashcard_search_scope_title_only">Title only</string>
+    <string name="screens_home_flashcard_search_scope_title_description">Search card titles</string>
+    <string name="screens_home_flashcard_search_scope_all_fields_description">Definitions, examples and more</string>
+
+    <!-- Flashcard List - Actions -->
+    <string name="screens_home_flashcard_list_add_content_description">Add flashcard</string>
+
+    <!-- Flashcard List - Delete Confirmation -->
+    <string name="screens_home_flashcard_list_delete_title">Delete flashcard?</string>
+    <string name="screens_home_flashcard_list_delete_message">Are you sure you want to delete %1$s? This action cannot be undone.</string>
+    <string name="screens_home_flashcard_list_delete_confirm">Delete</string>
+
+</resources>

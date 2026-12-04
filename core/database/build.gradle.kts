@@ -28,6 +28,11 @@ kotlin {
             implementation(projects.core.model)
             api(projects.coreBase.database)
             implementation(projects.coreBase.security)
+
+            implementation(libs.androidx.paging.common)
+            implementation(libs.androidx.room3.paging)
+            implementation(libs.androidx.sqlite.async)
+
         }
 
         commonTest.dependencies {

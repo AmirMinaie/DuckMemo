@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
     Copyright 2026 Mifos Initiative
 
     This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
@@ -14,6 +13,40 @@
          Authored by W2-6 of plan-layer/active/store5-superbrain-v2/.
          ============================================================ -->
 
-    <string name="screens_profile_local_title">Local profile</string>
-    <string name="screens_profile_local_message">Money Toolkit runs entirely on-device. No account required.</string>
+    <string name="screens_profile_local_title"> profile</string>
+    <string name="screens_profile_local_message">DuckMemo Flashcards runs entirely on-device. No account required.</string>
+
+    <!-- Header -->
+    <string name="screens_home_header_app_name">DuckMemo</string>
+    <string name="screens_home_header_tagline">Learn, Review, Remember</string>
+
+    <!-- About DuckMemo -->
+    <string name="screens_home_about_duckmemo_title">About DuckMemo</string>
+    <string name="screens_home_about_duckmemo_paragraph_welcome">Hi! Welcome to DuckMemo.</string>
+    <string name="screens_home_about_duckmemo_paragraph_learning_philosophy">DuckMemo is a project I'm building around a simple idea: learning isn't just about acquiring new information. Reviewing what you've learned and retaining it over time are just as important.</string>
+    <string name="screens_home_about_duckmemo_paragraph_goal">My goal is to make learning and reviewing vocabulary and language concepts simpler, more organized, and more effective.</string>
+    <string name="screens_home_about_duckmemo_paragraph_flashcards">With flashcards, you can organize vocabulary, definitions, examples, common collocations, and pronunciation information while gradually building your knowledge.</string>
+    <string name="screens_home_about_duckmemo_paragraph_work_in_progress">DuckMemo is still a work in progress, and I'm continuously looking for ways to improve it based on users' real needs.</string>
+
+    <!-- About the Developer -->
+    <string name="screens_home_about_developer_title">About the Developer</string>
+    <string name="screens_home_about_developer_paragraph_introduction">I'm Amir Minaei, the developer behind DuckMemo.</string>
+    <string name="screens_home_about_developer_paragraph_project_motivation">This project gives me an opportunity to turn my ideas about learning, software, and useful tools into a real product.</string>
+    <string name="screens_home_about_developer_paragraph_development_focus">While developing DuckMemo, I aim to focus not only on features but also on usability, simplicity, and the overall learning experience.</string>
+    <string name="screens_home_about_developer_paragraph_vision">To me, DuckMemo is more than a collection of flashcards. It's an evolving project that I want to keep improving through learning, experience, and user feedback.</string>
+
+    <!-- Be Part of DuckMemo's Journey -->
+    <string name="screens_home_journey_title">Be Part of DuckMemo's Journey</string>
+    <string name="screens_home_journey_paragraph_invitation">Whether you're already using DuckMemo or you're simply interested in learning with flashcards, your thoughts and suggestions matter to me.</string>
+    <string name="screens_home_journey_paragraph_feedback">Your feedback can help shape the future of the app and bring its development closer to users' real needs.</string>
+
+    <!-- Contact -->
+    <string name="screens_home_contact_title">Get in Touch</string>
+    <string name="screens_home_contact_description">For suggestions, bug reports, or anything related to DuckMemo, feel free to contact me.</string>
+    <string name="screens_home_contact_email">AmirMinaie1994@gmail.com</string>
+
+    <!-- Footer -->
+    <string name="screens_home_footer_thank_you">Thank you for being part of DuckMemo's journey!</string>
+
+
 </resources>

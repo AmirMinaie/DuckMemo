@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2022 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+    If a copy of the MPL was not distributed with this file,
+    You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="feature_settings_top_app_bar_action_icon_description">تنظیمات</string>
+    <string name="feature_settings_top_app_bar_navigation_icon_description">جست‌وجو</string>
+    <string name="feature_settings_title">تنظیمات</string>
+    <string name="feature_settings_loading">در حال بارگذاری…</string>
+    <string name="feature_settings_privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="feature_settings_licenses">مجوزها</string>
+    <string name="feature_settings_brand_guidelines">راهنمای هویت بصری</string>
+    <string name="feature_settings_feedback">بازخورد</string>
+    <string name="feature_settings_theme">قالب</string>
+    <string name="feature_settings_brand_default">پیش‌فرض</string>
+    <string name="feature_settings_brand_android">اندروید</string>
+    <string name="feature_settings_dark_mode_preference">تنظیم حالت تاریک</string>
+    <string name="feature_settings_dark_mode_config_system_default">پیش‌فرض سیستم</string>
+    <string name="feature_settings_dark_mode_config_light">روشن</string>
+    <string name="feature_settings_dark_mode_config_dark">تاریک</string>
+    <string name="feature_settings_dynamic_color_preference">استفاده از رنگ پویا</string>
+    <string name="feature_settings_dynamic_color_yes">بله</string>
+    <string name="feature_settings_dynamic_color_no">خیر</string>
+    <string name="feature_settings_dismiss_dialog_button_text">تأیید</string>
+    <string name="feature_settings_change_theme_text">تغییر قالب</string>
+    <string name="feature_settings_change_theme_placeholder_text">تغییر قالب</string>
+    <string name="feature_settings_change_language_text">تغییر زبان</string>
+    <string name="feature_settings_change_language_placeholder_text">تغییر زبان</string>
+    <string name="feature_settings_language_preference">زبان</string>
+
+    <!-- ===== RULE-IMPL-NO-HARDCODED-STRING-001 backfill (W2-6 store5-superbrain-v2) ===== -->
+    <!-- SettingsScreen — dev-tools sheet + app-info row -->
+    <string name="feature_settings_dev_tools_title">ابزارهای توسعه‌دهنده</string>
+    <string name="feature_settings_dev_transition_gallery">گالری انتقال‌ها</string>
+    <string name="feature_settings_dev_state_gallery">گالری وضعیت‌ها</string>
+    <string name="feature_settings_dev_close">بستن</string>
+    <string name="feature_settings_app_name">فلش‌کارت‌های DockMemo</string>
+
+    <!-- NotificationScreen — empty state -->
+    <string name="feature_settings_notifications_empty_title">هنوز اعلانی وجود ندارد</string>
+    <string name="feature_settings_notifications_empty_message">یادآوری‌های صورتحساب و هشدارهای نرخ را در اینجا خواهید دید.</string>
+</resources>

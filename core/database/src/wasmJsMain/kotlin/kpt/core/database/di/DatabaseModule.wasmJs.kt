@@ -12,6 +12,7 @@ package kpt.core.database.di
 import kotlinx.coroutines.Dispatchers
 import kpt.core.base.database.AppDatabaseFactory
 import kpt.core.database.AppDatabase
+import kpt.core.database.initialDatabase.InitialDatabaseCallback
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -19,6 +20,7 @@ actual val platformModule: Module = module {
     single {
         AppDatabaseFactory()
             .createDatabase<AppDatabase>(databaseName = AppDatabase.DATABASE_NAME)
+            .addCallback(InitialDatabaseCallback)
             .setQueryCoroutineContext(Dispatchers.Default)
             .build()
     }

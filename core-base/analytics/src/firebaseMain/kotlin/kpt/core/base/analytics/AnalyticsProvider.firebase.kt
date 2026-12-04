@@ -12,4 +12,4 @@ package kpt.core.base.analytics
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.analytics.analytics
 
-actual fun provideAnalyticsHelper(): AnalyticsHelper = FirebaseAnalyticsHelper(Firebase.analytics)
+actual fun provideAnalyticsHelper(): AnalyticsHelper = StubAnalyticsHelper()

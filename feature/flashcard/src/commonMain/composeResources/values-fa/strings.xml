@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- General Flashcards -->
+    <string name="flashcards">فلش‌کارت‌ها</string>
+    <string name="flashcard_review_quality">★ %1$d</string>
+    <string name="flashcard_example">مثال: %1$s</string>
+    <string name="flashcard_collocation">هم‌آیی: %1$s</string>
+    <string name="flashcard_edit">ویرایش کارت</string>
+    <string name="flashcard_delete">حذف کارت</string>
+
+    <!-- Flashcard - Basic Information -->
+    <string name="screens_home_flashcard_basic_information">اطلاعات پایه</string>
+    <string name="screens_home_flashcard_card_type">نوع کارت</string>
+    <string name="screens_home_flashcard_part_of_speech">نقش دستوری</string>
+    <string name="screens_home_flashcard_past">گذشته</string>
+    <string name="screens_home_flashcard_past_participle">اسم مفعول (شکل سوم فعل)</string>
+
+    <!-- Flashcard - Content -->
+    <string name="screens_home_flashcard_definition">تعریف</string>
+    <string name="screens_home_flashcard_example">مثال</string>
+    <string name="screens_home_flashcard_collocation">هم‌آیی</string>
+    <string name="screens_home_flashcard_collocation_label">هم‌آیی</string>
+    <string name="screens_home_flashcard_collocation_required">وارد کردن هم‌آیی الزامی است.</string>
+
+    <!-- Flashcard - Review and Schedule -->
+    <string name="screens_home_flashcard_review_schedule">مرور و زمان‌بندی</string>
+    <string name="screens_home_flashcard_review_count">تعداد مرورها</string>
+    <string name="screens_home_flashcard_last_review">آخرین مرور</string>
+    <string name="screens_home_flashcard_next_review">مرور بعدی</string>
+    <string name="screens_home_flashcard_overall_score">امتیاز کل</string>
+    <string name="screens_home_flashcard_not_reviewed_yet">این فلش‌کارت هنوز مرور نشده است.</string>
+
+    <!-- Flashcard - Sounds -->
+    <string name="screens_home_flashcard_sounds">صداها</string>
+    <string name="screens_home_flashcard_no_sounds">هنوز صدایی اضافه نشده است.</string>
+    <string name="screens_home_flashcard_audio_playback_unavailable">پخش صدا در دسترس نیست.</string>
+
+    <!-- Sound Section -->
+    <string name="screens_home_sound_section_title">آهنگ‌ها</string>
+    <string name="screens_home_sound_add_content_description">افزودن صدا</string>
+    <string name="screens_home_sound_add_button">افزودن صدا</string>
+    <string name="screens_home_sound_empty_message">هنوز صدایی اضافه نشده است.</string>
+    <string name="screens_home_sound_delete_title">آهنگ حذف شود؟</string>
+    <string name="screens_home_sound_delete_confirmation">آیا مطمئن هستید که می‌خواهید «%1$s» را حذف کنید؟ این عملیات قابل بازگشت نیست.</string>
+    <string name="screens_home_sound_delete_button">حذف</string>
+    <string name="screens_home_sound_cancel_button">لغو</string>
+
+    <!-- Basic Information Form -->
+    <string name="screens_home_basic_title">اطلاعات پایه</string>
+    <string name="screens_home_basic_paste_json">جای‌گذاری JSON</string>
+    <string name="screens_home_basic_paste">جای‌گذاری</string>
+    <string name="screens_home_basic_title_label">عنوان</string>
+    <string name="screens_home_basic_pronunciation_label">تلفظ</string>
+    <string name="screens_home_basic_past_tense_label">زمان گذشته</string>
+    <string name="screens_home_basic_past_participle_label">اسم مفعول (شکل سوم فعل)</string>
+    <string name="screens_home_basic_type_label">نوع</string>
+    <string name="screens_home_basic_type_placeholder">انتخاب نوع</string>
+    <string name="screens_home_basic_part_of_speech_label">نقش دستوری</string>
+    <string name="screens_home_basic_part_of_speech_placeholder">انتخاب نقش دستوری</string>
+
+    <!-- Add Sound Dialog -->
+    <string name="screens_home_flashcard_add_sound">افزودن صدا</string>
+    <string name="screens_home_flashcard_add_sound_description">با استفاده از نشانی اینترنتی، فهرست JSON یا استخراج پیوندهای MP3 از صفحه فرهنگ لغت، صدا اضافه کنید.</string>
+    <string name="screens_home_flashcard_add_sounds">افزودن صداها</string>
+    <string name="screens_home_flashcard_cancel">لغو</string>
+
+    <!-- Sound Input Modes -->
+    <string name="screens_home_flashcard_single_sound">یک صدا</string>
+    <string name="screens_home_flashcard_json_list">فهرست JSON</string>
+    <string name="screens_home_flashcard_extract_from_url">استخراج از نشانی اینترنتی</string>
+
+    <!-- Single Sound Form -->
+    <string name="screens_home_flashcard_title_label">عنوان</string>
+    <string name="screens_home_flashcard_title_placeholder">مثال: درس اول زبان انگلیسی</string>
+    <string name="screens_home_flashcard_title_required">وارد کردن عنوان الزامی است.</string>
+    <string name="screens_home_flashcard_url_label">نشانی اینترنتی فایل صوتی</string>
+    <string name="screens_home_flashcard_url_placeholder">https://example.com/audio.mp3</string>
+    <string name="screens_home_flashcard_url_required">وارد کردن نشانی فایل صوتی الزامی است.</string>
+
+    <!-- JSON Import -->
+    <string name="screens_home_flashcard_import_json_title">وارد کردن صداها از JSON</string>
+    <string name="screens_home_flashcard_import_json_description">یک آرایه JSON شامل عنوان و نشانی اینترنتی را جای‌گذاری کنید.</string>
+    <string name="screens_home_flashcard_paste_json_cd">جای‌گذاری JSON از کلیپ‌بورد</string>
+    <string name="screens_home_flashcard_paste">جای‌گذاری</string>
+    <string name="screens_home_flashcard_json_label">JSON</string>
+    <string name="screens_home_flashcard_json_placeholder">[
+  {
+    \"title\": \"آهنگ ۱\",
+    \"url\": \"https://example.com/song1.mp3\"
+  },
+  {
+    \"title\": \"آهنگ ۲\",
+    \"url\": \"https://example.com/song2.mp3\"
+  }
+]</string>
+    <string name="screens_home_flashcard_json_invalid_error">یک آرایه JSON معتبر شامل عنوان و نشانی اینترنتی وارد کنید.</string>
+    <string name="screens_home_flashcard_json_expected_format">قالب مورد انتظار: [{\"title\":\"...\", \"url\":\"...\"}]</string>
+
+    <!-- Dictionary Page URL Extraction -->
+    <string name="screens_home_flashcard_dictionary_page_url_label">نشانی صفحه فرهنگ لغت</string>
+    <string name="screens_home_flashcard_dictionary_page_url_placeholder">https://dictionary.cambridge.org/dictionary/english/improve</string>
+    <string name="screens_home_flashcard_dictionary_url_required">نشانی صفحه فرهنگ لغت را وارد کنید.</string>
+    <string name="screens_home_flashcard_extracted_links_description">پیوندهای استخراج‌شده برای بررسی به قالب JSON تبدیل می‌شوند.</string>
+    <string name="screens_home_flashcard_no_mp3_links_found">هیچ پیوند MP3 پیدا نشد.</string>
+    <string name="screens_home_flashcard_extract_mp3_failed">استخراج پیوندهای MP3 ناموفق بود.</string>
+
+    <!-- Sound Extraction Actions -->
+    <string name="screens_home_flashcard_extract_mp3_links">استخراج پیوندهای MP3</string>
+    <string name="screens_home_flashcard_extracting">در حال استخراج...</string>
+
+    <!-- Flashcard View Screen -->
+    <string name="screens_home_flashcard_title">فلش‌کارت</string>
+    <string name="screens_home_navigation_back">بازگشت</string>
+
+    <!-- Flashcard Wizard - Messages -->
+    <string name="screens_home_flashcard_wizard_created_successfully">فلش‌کارت با موفقیت ایجاد شد.</string>
+    <string name="screens_home_flashcard_wizard_updated_successfully">فلش‌کارت با موفقیت به‌روزرسانی شد.</string>
+    <string name="screens_home_flashcard_wizard_save_failed">ذخیره فلش‌کارت ناموفق بود.</string>
+    <string name="screens_home_flashcard_wizard_copy_example">کپی مثال</string>
+
+    <!-- Flashcard Wizard - Titles -->
+    <string name="screens_home_flashcard_wizard_add_title">افزودن فلش‌کارت</string>
+    <string name="screens_home_flashcard_wizard_edit_title">ویرایش فلش‌کارت</string>
+    <string name="screens_home_flashcard_wizard_title">%1$s • %2$s</string>
+
+    <!-- Flashcard Wizard - Steps -->
+    <string name="screens_home_flashcard_wizard_step_basic">اطلاعات پایه</string>
+    <string name="screens_home_flashcard_wizard_step_definition">تعریف</string>
+    <string name="screens_home_flashcard_wizard_step_example">مثال</string>
+    <string name="screens_home_flashcard_wizard_step_collocation">هم‌آیی</string>
+    <string name="screens_home_flashcard_wizard_step_sound">صدا</string>
+    <string name="screens_home_flashcard_wizard_step_preview">پیش‌نمایش</string>
+
+    <!-- Flashcard Wizard - Actions -->
+    <string name="screens_home_flashcard_wizard_add_another">افزودن مورد دیگر</string>
+    <string name="screens_home_flashcard_wizard_done">پایان</string>
+    <string name="screens_home_flashcard_wizard_back">بازگشت</string>
+    <string name="screens_home_flashcard_wizard_create">ایجاد</string>
+    <string name="screens_home_flashcard_wizard_update">به‌روزرسانی</string>
+    <string name="screens_home_flashcard_wizard_next">بعدی</string>
+
+    <!-- Flashcard Wizard - Validation Errors -->
+    <string name="screens_home_flashcard_validation_title_required">وارد کردن عنوان الزامی است.</string>
+    <string name="screens_home_flashcard_validation_pronunciation_required">وارد کردن تلفظ الزامی است.</string>
+    <string name="screens_home_flashcard_validation_past_tense_required">وارد کردن زمان گذشته الزامی است.</string>
+    <string name="screens_home_flashcard_validation_past_participle_required">وارد کردن شکل سوم فعل الزامی است.</string>
+    <string name="screens_home_flashcard_validation_part_of_speech_required">انتخاب نقش دستوری الزامی است.</string>
+    <string name="screens_home_flashcard_validation_type_required">انتخاب نوع الزامی است.</string>
+    <string name="screens_home_flashcard_validation_definition_required">وارد کردن تعریف الزامی است.</string>
+    <string name="screens_home_flashcard_validation_example_required">وارد کردن مثال الزامی است.</string>
+    <string name="screens_home_flashcard_validation_collocation_required">وارد کردن هم‌آیی الزامی است.</string>
+    <string name="screens_home_flashcard_validation_sounds_download_required">تمام صداها باید دانلود شوند.</string>
+
+    <!-- Flashcard Filters -->
+    <string name="screens_home_flashcard_filter_all">همه</string>
+    <string name="screens_home_flashcard_filter_words">واژگان</string>
+    <string name="screens_home_flashcard_filter_grammar">دستور زبان</string>
+    <string name="screens_home_flashcard_filter_due">سررسیدشده</string>
+    <string name="screens_home_flashcard_filter_added_today">افزوده‌شده امروز</string>
+    <string name="screens_home_flashcard_filter_tomorrow">فردا</string>
+
+    <!-- Flashcard Search -->
+    <string name="screens_home_flashcard_search_placeholder">جست‌وجوی فلش‌کارت‌ها</string>
+    <string name="screens_home_flashcard_search_menu_title">جست‌وجو در</string>
+
+    <!-- Flashcard Search Scope -->
+    <string name="screens_home_flashcard_search_scope_all_fields">همه فیلدها</string>
+    <string name="screens_home_flashcard_search_scope_title">عنوان</string>
+    <string name="screens_home_flashcard_search_scope_title_only">فقط عنوان</string>
+    <string name="screens_home_flashcard_search_scope_title_description">جست‌وجو در عنوان کارت‌ها</string>
+    <string name="screens_home_flashcard_search_scope_all_fields_description">تعریف‌ها، مثال‌ها و موارد دیگر</string>
+
+    <!-- Flashcard List - Actions -->
+    <string name="screens_home_flashcard_list_add_content_description">افزودن فلش‌کارت</string>
+
+    <!-- Flashcard List - Delete Confirmation -->
+    <string name="screens_home_flashcard_list_delete_title">فلش‌کارت حذف شود؟</string>
+    <string name="screens_home_flashcard_list_delete_message">آیا مطمئن هستید که می‌خواهید %1$s را حذف کنید؟ این عملیات قابل بازگشت نیست.</string>
+    <string name="screens_home_flashcard_list_delete_confirm">حذف</string>
+
+</resources>

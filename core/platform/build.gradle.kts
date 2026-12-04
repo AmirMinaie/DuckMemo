@@ -21,6 +21,9 @@ kotlin {
 
             implementation(libs.kotlinx.coroutines.core)
         }
+        desktopMain.dependencies {
+            implementation(libs.basicplayer)
+        }
 
         androidMain.dependencies {
             // Bill-reminder notification scheduling — WorkManager + NotificationCompat power

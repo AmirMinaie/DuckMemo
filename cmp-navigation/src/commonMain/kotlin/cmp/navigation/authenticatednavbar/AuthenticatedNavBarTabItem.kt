@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import cmp.navigation.generated.resources.Res
 import cmp.navigation.generated.resources.home
 import cmp.navigation.generated.resources.profile
+import cmp.navigation.generated.resources.review
 import cmp.navigation.utils.toObjectNavigationRoute
 import kpt.core.designsystem.icon.AppIcons
 import kpt.core.ui.NavigationItem
@@ -20,6 +21,9 @@ import kpt.feature.home.HomeDestination
 import kpt.feature.home.HomeRoute
 import kpt.feature.profile.ProfileRoute
 import org.jetbrains.compose.resources.StringResource
+import cmp.navigation.generated.resources.flashcards
+import kpt.feature.flashcard.list.FlashcardRoute
+import kpt.feature.flashcard.review.ReviewRoute
 
 sealed class AuthenticatedNavBarTabItem : NavigationItem {
 
@@ -40,6 +44,30 @@ sealed class AuthenticatedNavBarTabItem : NavigationItem {
             get() = "HomeTab"
     }
 
+    data object FlashcardsTab : AuthenticatedNavBarTabItem() {
+
+        override val selectedIcon: ImageVector
+            get() = AppIcons.FlashcardsSelected
+
+        override val icon: ImageVector
+            get() = AppIcons.Flashcards
+
+        override val labelRes: StringResource
+            get() = Res.string.flashcards
+
+        override val contentDescriptionRes: StringResource
+            get() = Res.string.flashcards
+
+        override val graphRoute: String
+            get() = FlashcardRoute.toObjectNavigationRoute()
+
+        override val startDestinationRoute: String
+            get() = FlashcardRoute.toObjectNavigationRoute()
+
+        override val testTag: String
+            get() = "FlashcardsTab"
+    }
+
     data object ProfileTab : AuthenticatedNavBarTabItem() {
         override val selectedIcon: ImageVector
             get() = AppIcons.ProfileBoarder
@@ -55,5 +83,29 @@ sealed class AuthenticatedNavBarTabItem : NavigationItem {
             get() = ProfileRoute.toObjectNavigationRoute()
         override val testTag: String
             get() = "ProfileTab"
+    }
+
+    data object ReviewTab : AuthenticatedNavBarTabItem() {
+
+        override val selectedIcon: ImageVector
+            get() = AppIcons.CheckCircle
+
+        override val icon: ImageVector
+            get() = AppIcons.OutlinedDoneAll
+
+        override val labelRes: StringResource
+            get() = Res.string.review
+
+        override val contentDescriptionRes: StringResource
+            get() = Res.string.review
+
+        override val graphRoute: String
+            get() = ReviewRoute.toObjectNavigationRoute()
+
+        override val startDestinationRoute: String
+            get() = ReviewRoute.toObjectNavigationRoute()
+
+        override val testTag: String
+            get() = "ReviewTab"
     }
 }

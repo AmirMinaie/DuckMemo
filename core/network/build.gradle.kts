@@ -1,3 +1,4 @@
+
 /*
  * Copyright 2025 Mifos Initiative
  *
@@ -7,6 +8,7 @@
  *
  * See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
  */
+
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
 import java.util.Properties
 
@@ -25,21 +27,35 @@ val localProps = Properties().apply {
 }
 
 buildkonfig {
-    // packageName mirrors the module's Kotlin source package (module scope) so the generated
-    // `kpt.core.network.BuildKonfig` is imported without ceremony.
     packageName = "kpt.core.network"
+
     defaultConfigs {
         buildConfigField(
-            STRING, "FRED_API_KEY",
-            System.getenv("FRED_API_KEY") ?: localProps.getProperty("FRED_API_KEY", ""),
+            STRING,
+            "FRED_API_KEY",
+            System.getenv("FRED_API_KEY")
+                ?: localProps.getProperty("FRED_API_KEY", ""),
+        )
+
+        buildConfigField(
+            STRING,
+            "SUPABASE_URL",
+            System.getenv("SUPABASE_URL")
+                ?: localProps.getProperty("SUPABASE_URL", ""),
+        )
+
+        buildConfigField(
+            STRING,
+            "SUPABASE_PUBLISHABLE_KEY",
+            System.getenv("SUPABASE_PUBLISHABLE_KEY")
+                ?: localProps.getProperty("SUPABASE_PUBLISHABLE_KEY", ""),
         )
     }
 }
 
-// Supabase credentials are sourced dynamically from the gitignored `secrets/supabaseCredentialsFile.json`
-// (url + anonKey) via the shared SupabaseConfigConventionPlugin — the project's established secrets
-// mechanism — which generates `kpt.core.network.config.SupabaseCredentials`. When the file is absent
-// (the toolkit ships no Supabase project) it generates empty creds, so SupabaseConfigClient stays inert.
+// Existing template Supabase configuration.
+// This generates kpt.core.network.config.SupabaseCredentials
+// from the template's established secrets configuration.
 supabaseConfig {
     packageName = "kpt.core.network.config"
 }
@@ -59,6 +75,11 @@ kotlin {
             api(projects.core.common)
             api(projects.core.model)
             api(projects.coreBase.network)
+            api(projects.core.auth)
+            implementation(libs.supabase.auth)
+
+
+            implementation(libs.kotlinx.coroutines.core)
 
             implementation(projects.core.datastore)
 
@@ -75,6 +96,7 @@ kotlin {
             implementation(libs.ktorfit.lib)
 
             implementation(libs.squareup.okio)
+
         }
 
         androidMain.dependencies {

@@ -143,3 +143,10 @@ deployment/fastlane/**/report.xml
 # *.keystore / *.key rules above would ignore them. (Real secrets live in gitignored secrets/live/.)
 !secrets/sample/android/keystores/upload_keystore.keystore
 !secrets/sample/desktop/linux/gpg_signing.key
+
+# Local-only files
+/duckmemo_before_replace.db
+/core/analytics/build.gradle.kts.backup
+/core/analytics/build.gradle.kts.disabled
+/temp.bat
+/ls

@@ -16,15 +16,21 @@ import kpt.core.base.analytics.di.analyticsModule
 import kpt.core.base.common.di.CommonModule
 import kpt.core.base.platform.di.platformModule
 import kpt.core.base.security.di.SecurityModule
+import kpt.core.common.audio.AudioModule
+import kpt.core.common.fileDownloader.FileDownloaderModule
 import kpt.core.data.di.DataModule
 import kpt.core.database.di.DatabaseModule
 import kpt.core.datastore.di.DatastoreModule
 import kpt.core.store.di.appStoreModule
+import kpt.feature.flashcard.list.details.ListViewModel
 import kpt.sync.di.SyncModule
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import kpt.feature.home.di.HomeModule
 import kpt.feature.settings.SettingsModule
+import kpt.feature.flashcard.di.FlashcardModule
+import kpt.feature.flashcard.di.FlashcardWizardModule
+import kpt.feature.flashcard.di.ReviewFlashCardModule
 
 object KoinModules {
     private val dataModule = module {
@@ -48,6 +54,12 @@ object KoinModules {
             // shell (framework) — kept
             HomeModule,
             SettingsModule,
+            FlashcardModule,
+            FlashcardWizardModule,
+            ListViewModel,
+            ReviewFlashCardModule,
+            FileDownloaderModule,
+            AudioModule
         )
     }
 

@@ -1,0 +1,25 @@
+package kpt.core.model.file
+
+data class File (
+    val id: Long = 0L,
+
+    val content: ByteArray
+) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other == null || this::class != other::class) return false
+
+        other as File
+
+        if (id != other.id) return false
+        if (!content.contentEquals(other.content)) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = id.hashCode()
+        result = 31 * result + content.contentHashCode()
+        return result
+    }
+}

@@ -28,6 +28,7 @@ fun NavController.navigateToHome(navOptions: NavOptions? = null) {
 
 fun NavGraphBuilder.homeGraph(
     onSettingsClick: () -> Unit,
+    onStartReview: () -> Unit
 ) {
     navigation<HomeDestination>(
         startDestination = HomeRoute,
@@ -35,6 +36,7 @@ fun NavGraphBuilder.homeGraph(
         composableWithStayTransitions<HomeRoute> {
             HomeScreen(
                 onSettingsClick = onSettingsClick,
+                onStartReview = onStartReview,
             )
         }
     }

@@ -31,6 +31,7 @@ kotlin {
 
             // shell (framework) — kept
             implementation(projects.feature.home)
+            implementation(projects.feature.flashcard)
             implementation(projects.feature.profile)
             implementation(projects.feature.settings)
             implementation(projects.sync)
@@ -56,6 +57,7 @@ kotlin {
             // `core-base/datastore/DatastoreBaseModule` (transitively wired in
             // via `core/datastore/DatastoreModule` in `KoinModules.allModules`).
             implementation(libs.multiplatform.settings)
+            implementation(libs.jetbrains.compose.ui.tooling.preview)
         }
 
         commonTest.dependencies {

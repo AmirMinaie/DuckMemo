@@ -1,12 +1,3 @@
-/*
- * Copyright 2025 Mifos Initiative
- *
- * This Source Code Form is subject to the terms of the Mozilla Public
- * License, v. 2.0. If a copy of the MPL was not distributed with this
- * file, You can obtain one at https://mozilla.org/MPL/2.0/.
- *
- * See See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
- */
 package cmp.navigation.ui
 
 import androidx.compose.animation.AnimatedVisibility
@@ -21,6 +12,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
@@ -30,6 +22,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
@@ -46,8 +39,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kpt.core.base.designsystem.theme.KptTheme
-import kpt.core.ui.bottombar.KptBottomBar
-import kpt.core.ui.bottombar.KptNavigationRail
+import kpt.core.designsystem.theme.spacing
+import kpt.core.ui.bottombar.KptNavigationBar
+import kpt.core.ui.bottombar.KptNavigationOrientation
 import kpt.core.ui.scaffold.KptPullToRefreshState
 import kpt.core.ui.scaffold.rememberKptPullToRefreshState
 
@@ -56,11 +50,11 @@ import kpt.core.ui.scaffold.rememberKptPullToRefreshState
 @Composable
 fun KptRootScaffold(
     modifier: Modifier = Modifier,
-    topBar: @Composable () -> Unit = { },
-    utilityBar: @Composable () -> Unit = { },
-    overlay: @Composable () -> Unit = { },
-    snackbarHost: @Composable () -> Unit = { },
-    floatingActionButton: @Composable () -> Unit = { },
+    topBar: @Composable () -> Unit = {},
+    utilityBar: @Composable () -> Unit = {},
+    overlay: @Composable () -> Unit = {},
+    snackbarHost: @Composable () -> Unit = {},
+    floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
     navigationData: ScaffoldNavigationData? = null,
     pullToRefreshState: KptPullToRefreshState = rememberKptPullToRefreshState(),
@@ -72,25 +66,44 @@ fun KptRootScaffold(
     content: @Composable () -> Unit,
 ) {
     val adaptiveInfo = currentWindowAdaptiveInfo()
-    val isCompact = NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo) ==
-        NavigationSuiteType.NavigationBar
-    val hasNavigationItems = navigationData?.shouldShowNavigation == true
-    val isNavigationRailVisible = !isCompact && hasNavigationItems
+    val navigationSuiteType =
+        NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
+
+    val isCompact =
+        navigationSuiteType == NavigationSuiteType.NavigationBar
+
+    val visibleNavigationData = navigationData
+        ?.takeIf { it.shouldShowNavigation }
+
+    val hasNavigationItems = visibleNavigationData != null
+
     val isNavigationBarVisible = isCompact && hasNavigationItems
+    val isNavigationRailVisible = !isCompact && hasNavigationItems
+
     Scaffold(
         modifier = modifier,
         topBar = topBar,
         bottomBar = {
             AnimatedVisibility(
                 visible = isNavigationBarVisible,
-                enter = fadeIn() + slideInVertically(initialOffsetY = { it / 2 }),
-                exit = fadeOut() + slideOutVertically(targetOffsetY = { it / 2 }),
+                enter = fadeIn() +
+                        slideInVertically { it / 2 },
+                exit = fadeOut() +
+                        slideOutVertically { it / 2 },
             ) {
-                ScaffoldBottomAppBar(navigationData = requireNotNull(navigationData))
+                visibleNavigationData?.let { data ->
+                    ScaffoldNavigationBar(
+                        navigationData = data,
+                        orientation = KptNavigationOrientation.Horizontal,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
         },
         snackbarHost = {
-            Box(modifier = Modifier.imePadding()) {
+            Box(
+                modifier = Modifier.imePadding(),
+            ) {
                 snackbarHost()
             }
         },
@@ -98,95 +111,123 @@ fun KptRootScaffold(
         floatingActionButtonPosition = floatingActionButtonPosition,
         containerColor = containerColor,
         contentColor = contentColor,
-        contentWindowInsets = WindowInsets(0.dp),
-        content = { paddingValues ->
-            Row(
-                modifier = Modifier
-                    .padding(paddingValues = paddingValues)
-                    .consumeWindowInsets(paddingValues = paddingValues)
-                    .imePadding(),
-            ) {
-                if (isNavigationRailVisible) {
-                    ScaffoldNavigationRail(navigationData = navigationData)
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+    ) { paddingValues ->
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
+                .imePadding(),
+        ) {
+            if (isNavigationRailVisible) {
+                visibleNavigationData?.let { data ->
+                    ScaffoldNavigationBar(
+                        navigationData = data,
+                        orientation = KptNavigationOrientation.Vertical,
+                        modifier = Modifier.fillMaxHeight(),
+                    )
                 }
-                Box(
-                    modifier = Modifier.run {
-//                        if (isNavigationRailVisible) {
-//                            consumeWindowInsets(
-//                                insets = WindowInsets.displayCutout.only(WindowInsetsSides.Start),
-//                            )
-//                        } else
+            }
+
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .then(
                         if (isNavigationBarVisible) {
-                            consumeWindowInsets(
-                                insets = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom),
+                            Modifier.consumeWindowInsets(
+                                WindowInsets.navigationBars.only(
+                                    WindowInsetsSides.Bottom,
+                                ),
                             )
                         } else {
-                            this
-                        }
-                    },
+                            Modifier
+                        },
+                    ),
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
                 ) {
-                    Column {
-                        utilityBar()
-                        val internalPullToRefreshState = rememberPullToRefreshState()
-                        Box(
-                            modifier = Modifier
-                                .windowInsetsPadding(insets = contentWindowInsets)
-                                .pullToRefresh(
-                                    state = internalPullToRefreshState,
-                                    isRefreshing = pullToRefreshState.isRefreshing,
-                                    onRefresh = pullToRefreshState.onRefresh,
-                                    enabled = pullToRefreshState.isEnabled,
-                                ),
-                        ) {
-                            content()
+                    utilityBar()
 
-                            PullToRefreshDefaults.Indicator(
-                                modifier = Modifier.align(Alignment.TopCenter),
-                                isRefreshing = pullToRefreshState.isRefreshing,
+                    val internalPullToRefreshState =
+                        rememberPullToRefreshState()
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .windowInsetsPadding(contentWindowInsets)
+                            .pullToRefresh(
                                 state = internalPullToRefreshState,
-                                containerColor = KptTheme.colorScheme.tertiary,
-                                color = KptTheme.colorScheme.onTertiary,
-                            )
-                        }
+                                isRefreshing = pullToRefreshState.isRefreshing,
+                                onRefresh = pullToRefreshState.onRefresh,
+                                enabled = pullToRefreshState.isEnabled,
+                            ),
+                    ) {
+                        content()
+
+                        PullToRefreshDefaults.Indicator(
+                            modifier = Modifier.align(Alignment.TopCenter),
+                            isRefreshing = pullToRefreshState.isRefreshing,
+                            state = internalPullToRefreshState,
+                            containerColor = KptTheme.colorScheme.tertiary,
+                            color = KptTheme.colorScheme.onTertiary,
+                        )
                     }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .zIndex(2f),
+                ) {
                     overlay()
                 }
             }
-        },
-    )
-}
-
-@Composable
-private fun ScaffoldBottomAppBar(navigationData: ScaffoldNavigationData, modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxWidth()) {
-        KptBottomBar(
-            navigationItems = navigationData.navigationItems,
-            selectedItem = navigationData.selectedNavigationItem,
-            onClick = navigationData.onNavigationClick,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(tag = "NavigationBarContainer"),
-        )
+        }
     }
 }
 
 @Composable
-private fun ScaffoldNavigationRail(navigationData: ScaffoldNavigationData, modifier: Modifier = Modifier) {
-    // We set the z-index to 1f in order to make sure the content transitions
-    // animate in under the navigation rail.
+private fun ScaffoldNavigationBar(
+    navigationData: ScaffoldNavigationData,
+    orientation: KptNavigationOrientation,
+    modifier: Modifier = Modifier,
+) {
+    val isHorizontal =
+        orientation == KptNavigationOrientation.Horizontal
+
     Box(
-        modifier = modifier
-            .fillMaxHeight()
-            .zIndex(zIndex = 1f),
+        modifier = if (isHorizontal) {
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        } else {
+            modifier
+                .fillMaxHeight()
+                .padding(horizontal = 8.dp, vertical = 16.dp)
+                .zIndex(1f)
+        },
+        contentAlignment = Alignment.Center,
     ) {
-        KptNavigationRail(
+        KptNavigationBar(
             navigationItems = navigationData.navigationItems,
             selectedItem = navigationData.selectedNavigationItem,
             onClick = navigationData.onNavigationClick,
+            orientation = orientation,
             modifier = Modifier
-                .fillMaxHeight()
-                .wrapContentWidth()
-                .testTag(tag = "NavigationBarContainer"),
+                .then(
+                    if (isHorizontal) {
+                        Modifier.wrapContentWidth()
+                    } else {
+                        Modifier
+                            .fillMaxHeight()
+                            .wrapContentWidth()
+                    },
+                )
+                .testTag("NavigationBarContainer"),
         )
     }
 }

@@ -15,8 +15,9 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.common)
-            api(projects.core.data)
-            api(projects.core.model)
+            implementation(libs.androidx.paging.common)
+            implementation(projects.core.model)
+            implementation(projects.core.data)
         }
     }
 }

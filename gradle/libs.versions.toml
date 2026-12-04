@@ -3,11 +3,11 @@ buildkonfig = "0.21.2"
 kmpProductFlavors = "2.8.3"
 
 # ── Fork Identity — edit ONLY these 6 lines, then run ./gradlew syncForkConfig ──────────────────
-appId            = "org.mifos.kmp.template"   # Android applicationId + iOS bundle ID
-appDisplayName   = "Mifos - Money Toolkit"      # Android app_name, iOS CFBundleDisplayName
-baseNamespace    = "kpt"                       # prefix for all module R-class namespaces
-desktopAppName   = "Mifos - Money Toolkit"     # JVM package name, dock name
-projectName      = "kmp-project-template"      # rootProject.name, Fastlane PROJECT_NAME
+appId            = "org.AmirMinaei.duckmemo"   # Android applicationId + iOS bundle ID
+appDisplayName   = "DuckMemo"      # Android app_name, iOS CFBundleDisplayName
+baseNamespace    = "org.AmirMinaei"                       # prefix for all module R-class namespaces
+desktopAppName   = "DuckMemo"     # JVM package name, dock name
+projectName      = "DuckMemo"      # rootProject.name, Fastlane PROJECT_NAME
 iosTeamId        = "L432S2FZP5"               # Apple Developer Team ID
 # ─────────────────────────────────────────────────────────────────────────────────────────────────
 # Android
@@ -50,6 +50,8 @@ junitPlatformLauncherVersion = "1.14.4"
 okhttp = "5.4.0"
 robolectric = "4.16.1"
 roborazzi = "1.67.0"
+
+paging = "3.5.1"
 
 # Testing Dependencies
 junitVersion = "4.13.2"
@@ -148,7 +150,24 @@ worker-version = "4.0.4"
 # KMPNotifier — Kotlin Multiplatform local + push notifications (Android/iOS/Desktop/Web).
 kmpnotifier = "2.0.0"
 
+richEditor = "1.0.0"
+basicplayer = "3.0.0.0"
+korlibsAudio = "6.1.0"
+jna = "5.19.1"
+ksoup = "0.2.6"
+kizitonwoseVer = "2.10.1"
+
 [libraries]
+supabase-auth = { group = "io.github.jan-tennert.supabase", name = "auth-kt", version.ref = "supabase" }
+kizitonwose = {module = "com.kizitonwose.calendar:compose-multiplatform", version.ref = "kizitonwoseVer"}
+ksoup = { module = "com.fleeksoft.ksoup:ksoup", version.ref = "ksoup" }
+androidx-sqlite-async = { module = "androidx.sqlite:sqlite-async", version.ref = "sqliteBundled" }
+
+jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
+korlibs-audio = { module = "org.korge:korlibs-audio", version.ref = "korlibsAudio" }
+jetbrains-compose-ui-tooling-preview = { group = "org.jetbrains.compose.ui", name = "ui-tooling-preview", version.ref = "composeJB" }
+basicplayer = { module = "com.googlecode.soundlibs:basicplayer", version.ref = "basicplayer" }
+richEditor = { module = "com.mohamedrejeb.richeditor:richeditor-compose", version.ref = "richEditor" }
 kmp-product-flavors-plugin = { group = "io.github.mobilebytelabs.kmpflavors", name = "flavor-plugin", version.ref = "kmpProductFlavors" }
 android-desugarJdkLibs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "androidDesugarJdkLibs" }
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "androidGradlePlugin" }
@@ -196,7 +215,9 @@ androidx-room-gradle-plugin = { module = "androidx.room3:room3-gradle-plugin", v
 commons-codec = { module = "commons-codec:commons-codec", version.ref = "commonsCodec" }
 firebase-crashlytics-gradlePlugin = { group = "com.google.firebase", name = "firebase-crashlytics-gradle", version.ref = "firebaseCrashlyticsPlugin" }
 firebase-performance-gradlePlugin = { group = "com.google.firebase", name = "perf-plugin", version.ref = "firebasePerfPlugin" }
+androidx-room3-paging = { module = "androidx.room3:room3-paging", version.ref = "room" }
 
+androidx-paging-common = { module = "androidx.paging:paging-common", version.ref = "paging" }
 androidx-room-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
 androidx-room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqliteBundled" }
@@ -204,6 +225,9 @@ androidx-sqlite-web = { module = "androidx.sqlite:sqlite-web", version.ref = "sq
 
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
 androidx-tracing-ktx = { group = "androidx.tracing", name = "tracing-ktx", version.ref = "androidxTracing" }
+
+
+androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging" }
 
 calf-permissions = { module = "com.mohamedrejeb.calf:calf-permissions", version.ref = "calfPermissions" }
 github-api = { module = "org.kohsuke:github-api", version.ref = "githubApi" }
@@ -300,6 +324,8 @@ ktor-client-auth = { group = "io.ktor", name = "ktor-client-auth", version.ref =
 ktor-client-cio = { group = "io.ktor", name = "ktor-client-cio", version.ref = "ktorVersion" }
 ktor-client-content-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktorVersion" }
 ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktorVersion" }
+
+
 ktor-client-darwin = { group = "io.ktor", name = "ktor-client-darwin", version.ref = "ktorVersion" }
 ktor-client-okhttp = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktorVersion" }
 ktor-client-js = { group = "io.ktor", name = "ktor-client-js", version.ref = "ktorVersion" }
@@ -471,3 +497,4 @@ worker-app = { id = "io.github.mobilebytelabs.worker-app", version.ref = "worker
 
 # Supabase Config Plugin
 kmp-supabase-config = { id = "org.convention.kmp.supabase.config" }
+

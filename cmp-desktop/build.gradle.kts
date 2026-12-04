@@ -38,6 +38,7 @@ kotlin {
             implementation(libs.kotlin.reflect)
 
             implementation(libs.koin.core)
+
         }
     }
 }
@@ -65,7 +66,9 @@ compose.desktop {
         javaHome = javaToolchains.launcherFor {
             languageVersion.set(JavaLanguageVersion.of(libs.versions.jvmToolchain.get().toInt()))
         }.get().metadata.installationPath.asFile.absolutePath
-        jvmArgs("-Dapp.name=$windowTitle")
+        jvmArgs(
+            "-Dapp.name=$windowTitle",
+        )
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Pkg, TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb)
             packageName = windowTitle

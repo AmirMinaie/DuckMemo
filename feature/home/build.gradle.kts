@@ -21,6 +21,8 @@ kotlin {
             implementation(projects.core.ui)
             implementation(projects.coreBase.store)
             implementation(projects.coreBase.ui)
+            implementation(compose.components.uiToolingPreview)
+            implementation(projects.core.domain)
 
             implementation(compose.ui)
             implementation(compose.material3)
@@ -30,6 +32,8 @@ kotlin {
             // RULE-IMPL-NO-HARDCODED-STRING-001 (W2 of store5-superbrain-v2).
             // Mirrors `feature/loans/build.gradle.kts` wiring.
             implementation(compose.components.resources)
+            implementation(libs.jetbrains.compose.ui.tooling.preview)
+
 
             // Phase 3 (store5-screen-state-persistence 03-vm-scoping) — koinNavViewModel()
             // for NavBackStackEntry-scoped VM acquisition on the HomeScreen bottom-nav-tab
@@ -40,6 +44,8 @@ kotlin {
 
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
+            implementation(libs.kizitonwose)
+
         }
 
         commonTest.dependencies {

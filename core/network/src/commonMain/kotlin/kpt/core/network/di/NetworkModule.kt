@@ -10,6 +10,7 @@
 package kpt.core.network.di
 
 import de.jensklingenberg.ktorfit.Ktorfit
+import io.github.jan.supabase.SupabaseClient
 import kpt.core.base.network.SupabaseConfigClient
 import kpt.core.base.network.SupabaseCredentials
 import kpt.core.base.network.httpClient
@@ -17,6 +18,10 @@ import kpt.core.base.network.setupDefaultHttpClient
 import kpt.core.network.BuildKonfig
 import org.koin.dsl.module
 import kpt.core.network.config.SupabaseCredentials as GeneratedSupabaseCredentials
+import kpt.core.auth.AuthProvider
+import kpt.core.network.DuckMemoSupabaseClient
+import kpt.core.network.auth.SupabaseAuthProvider
+import org.koin.dsl.bind
 
 // NOTE: Backend URLs are sourced from Koin-injected config classes (FredApiConfig,
 // FrankfurterApiConfig, WorldBankApiConfig), each carrying a `baseUrl: String` field that
@@ -44,5 +49,16 @@ val NetworkModule = module {
     // file is absent, so the client stays inert until a fork provides a project).
     single<SupabaseCredentials> { GeneratedSupabaseCredentials }
     single { SupabaseConfigClient(credentials = get()) }
+    single { DuckMemoSupabaseClient() }
+
+    single<SupabaseClient> {
+        get<DuckMemoSupabaseClient>().client
+    }
+
+    single {
+        SupabaseAuthProvider(
+            supabase = get(),
+        )
+    } bind AuthProvider::class
 
 }

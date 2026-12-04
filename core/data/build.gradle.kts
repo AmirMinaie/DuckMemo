@@ -36,6 +36,8 @@ kotlin {
 
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
+            implementation(libs.androidx.paging.common)
+
             api(libs.cmp.network.monitor)
         }
 
@@ -43,6 +45,7 @@ kotlin {
             implementation(libs.androidx.core.ktx)
             implementation(libs.androidx.tracing.ktx)
             implementation(libs.koin.android)
+
         }
 
         commonTest.dependencies {
@@ -50,6 +53,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.turbine)
             implementation(libs.koin.test)
+
         }
     }
 }

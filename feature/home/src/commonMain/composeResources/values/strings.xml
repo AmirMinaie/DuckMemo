@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
     Copyright 2026 Mifos Initiative
 
     This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
@@ -17,7 +16,7 @@
          ============================================================ -->
 
     <!-- ===== HomeScreen — TopAppBar ===== -->
-    <string name="screens_home_app_title">Money Toolkit</string>
+    <string name="screens_home_app_title">DuckMemo Flashcards</string>
     <string name="screens_home_settings_cd">Settings</string>
 
     <!-- ===== HomeScreen — HeroSnapshot ===== -->
@@ -81,4 +80,96 @@
 
     <!-- ===== HomeScreen — Empty state ===== -->
     <string name="screens_home_money_zero">$0.00</string>
+
+    <string name="screens_home_activity_title">Activity</string>
+    <string name="screens_home_activity_stats">%1$d reviews on %2$d active days</string>
+    <string name="screens_home_less">Less</string>
+    <string name="screens_home_more">More</string>
+
+
+    <string name="screens_home_total_flashcards_title">Total Flashcards</string>
+    <string name="screens_home_total_flashcards_description">Cards in your library</string>
+
+    <string name="screens_home_new_cards_title">New Cards</string>
+    <string name="screens_home_new_cards_description">Not reviewed yet</string>
+
+    <string name="screens_home_learning_title">Learning</string>
+    <string name="screens_home_learning_description">Currently learning</string>
+
+    <string name="screens_home_due_for_review_title">Due for Review</string>
+    <string name="screens_home_due_for_review_description">Ready to review</string>
+
+    <string name="screens_home_mature_cards_title">Mature Cards</string>
+    <string name="screens_home_mature_cards_description">Well-established cards</string>
+
+    <string name="screens_home_recently_added_title">Recently Added</string>
+    <string name="screens_home_recently_added_description">Today / Last 7 days</string>
+    <string name="screens_home_recently_added_value">%1$d / %2$d</string>
+
+    <string name="screens_home_flashcard_library_title">Flashcard Library</string>
+    <string name="screens_home_flashcard_library_description">An overview of your learning collection</string>
+
+    <!-- Month abbreviations -->
+    <!-- Month abbreviations -->
+    <string name="screens_home_month_jan">Jan</string>
+    <string name="screens_home_month_feb">Feb</string>
+    <string name="screens_home_month_mar">Mar</string>
+    <string name="screens_home_month_apr">Apr</string>
+    <string name="screens_home_month_may">May</string>
+    <string name="screens_home_month_jun">Jun</string>
+    <string name="screens_home_month_jul">Jul</string>
+    <string name="screens_home_month_aug">Aug</string>
+    <string name="screens_home_month_sep">Sep</string>
+    <string name="screens_home_month_oct">Oct</string>
+    <string name="screens_home_month_nov">Nov</string>
+    <string name="screens_home_month_dec">Dec</string>
+
+    <!-- Weekday initials -->
+    <string name="screens_home_weekday_mon">M</string>
+    <string name="screens_home_weekday_tue">T</string>
+    <string name="screens_home_weekday_wed">W</string>
+    <string name="screens_home_weekday_thu">T</string>
+    <string name="screens_home_weekday_fri">F</string>
+    <string name="screens_home_weekday_sat">S</string>
+    <string name="screens_home_weekday_sun">S</string>
+
+    <string name="screens_home_today_review_title">Today's Review</string>
+    <string name="screens_home_today_review_description">Your daily learning at a glance</string>
+
+    <string name="screens_home_stat_due_reviews_title">Due Reviews</string>
+    <string name="screens_home_stat_due_reviews_description">Waiting for review</string>
+
+    <string name="screens_home_stat_new_cards_title">New Cards</string>
+    <string name="screens_home_stat_new_cards_description">Ready to learn</string>
+
+    <string name="screens_home_stat_completed_today_title">Completed Today</string>
+    <string name="screens_home_stat_completed_today_description">Reviews completed</string>
+
+    <string name="screens_home_stat_study_time_title">Study Time</string>
+    <string name="screens_home_stat_study_time_description">Today's focus time</string>
+
+    <string name="screens_home_review_cta_ready_title">Ready to continue?</string>
+    <string name="screens_home_review_cta_streak_title">Keep your streak going</string>
+    <string name="screens_home_review_cta_due_description">You have %1$d cards waiting for you.</string>
+    <string name="screens_home_review_cta_empty_description">Review your cards and keep learning.</string>
+
+    <string name="screens_home_start_review">Start Review</string>
+
+    <string name="screens_home_study_time_hours_minutes">%1$dh %2$dm</string>
+    <string name="screens_home_study_time_minutes">%1$d min</string>
+
+
+    <string name="screens_home_retry">Retry</string>
+    <string name="screens_home_error_preview_message">Unable to load home data. Please try again.</string>
+
+    <string name="screens_home_review_activity_label">Review activity</string>
+    <string name="screens_home_today_review_label">Today&apos;s review</string>
+    <string name="screens_home_flashcard_library_label">Flashcard library</string>
+
+    <string name="screens_home_loading">Loading...</string>
+    <string name="screens_home_empty">No data available yet.</string>
+    <string name="screens_home_section_error">Unable to load this section. Please try again.</string>
+    <string name="screens_home_offline_error">No network connection. Check your connection and try again.</string>
+    <string name="screens_home_auth_error">Authentication is required. Please sign in again.</string>
+
 </resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+    If a copy of the MPL was not distributed with this file,
+    You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <!-- ============================================================
+         RULE-IMPL-NO-HARDCODED-STRING-001 — feature/home i18n surface
+         Naming convention: screens_home_<screen>_<role>
+         (per training-layer/instructions/stream-first/latest/CORE_I18N.md)
+         Authored by W2-6 of plan-layer/active/store5-superbrain-v2/.
+         ============================================================ -->
+
+    <!-- ===== HomeScreen — TopAppBar ===== -->
+    <string name="screens_home_app_title">فلش‌کارت‌های داک‌ممو</string>
+    <string name="screens_home_settings_cd">تنظیمات</string>
+
+    <!-- ===== HomeScreen — HeroSnapshot ===== -->
+    <string name="screens_home_outstanding_label">مانده بدهی</string>
+    <string name="screens_home_no_loans_message">هیچ وام فعالی وجود ندارد؛ برای شروع، یک وام اضافه کنید.</string>
+    <string name="screens_home_total_outstanding_label">مجموع بدهی باقی‌مانده</string>
+    <string name="screens_home_active_loans_singular">%1$d وام فعال</string>
+    <string name="screens_home_active_loans_plural">%1$d وام فعال</string>
+    <string name="screens_home_monthly_emi_label">قسط ماهانه</string>
+    <string name="screens_home_loans_label">وام‌ها</string>
+
+    <!-- ===== HomeScreen — LoansCarousel ===== -->
+    <string name="screens_home_loans_carousel_title">وام‌های شما · %1$d</string>
+    <string name="screens_home_remaining_label">باقی‌مانده</string>
+    <string name="screens_home_money_value">$%1$s</string>
+    <string name="screens_home_loan_tile_footer">قسط $%1$s · %2$d%% پرداخت‌شده</string>
+
+    <!-- ===== HomeScreen — Section headers ===== -->
+    <string name="screens_home_section_this_week">این هفته</string>
+    <string name="screens_home_section_tools">ابزارها</string>
+    <string name="screens_home_section_tools_subtitle">ماشین‌حساب‌ها، مقایسه‌ها و شاخص‌های کلان اقتصادی</string>
+
+    <!-- ===== HomeScreen — BillsQuickCard ===== -->
+    <string name="screens_home_bills_card_title">صورت‌حساب‌های پیش رو</string>
+    <string name="screens_home_bills_total_label">مجموع پرداختی (۷ روز آینده)</string>
+    <string name="screens_home_bills_day_value">روز %1$d</string>
+    <string name="screens_home_bills_empty">در ۷ روز آینده صورت‌حسابی برای پرداخت ندارید.</string>
+
+    <!-- ===== HomeScreen — RatesQuickCard ===== -->
+    <string name="screens_home_rates_card_title">نرخ‌های امروز</string>
+    <string name="screens_home_rates_fed_funds_label">نرخ وجوه فدرال</string>
+    <string name="screens_home_rates_mortgage_30y_label">نرخ وام مسکن ۳۰ ساله</string>
+    <string name="screens_home_rates_value_format">%1$s%%</string>
+    <string name="screens_home_rates_delta_flat">—</string>
+    <string name="screens_home_rates_delta_mortgage">+0.05</string>
+
+    <!-- ===== HomeScreen — ExchangeRateCard ===== -->
+    <string name="screens_home_exchange_card_title">نرخ تبدیل دلار آمریکا</string>
+    <string name="screens_home_usd_label">دلار آمریکا</string>
+
+    <!-- ===== HomeScreen — SectionCard ===== -->
+    <string name="screens_home_see_all">مشاهده همه</string>
+
+    <!-- ===== HomeScreen — FeatureRow tile titles + subtitles ===== -->
+    <string name="screens_home_tool_emi_title">ماشین‌حساب اقساط وام</string>
+    <string name="screens_home_tool_emi_subtitle">محاسبه مبلغ قسط ماهانه هر وام</string>
+    <string name="screens_home_tool_affordability_title">توان مالی</string>
+    <string name="screens_home_tool_affordability_subtitle">چه مبلغ وامی را می‌توانم با خیال راحت دریافت کنم؟</string>
+    <string name="screens_home_tool_amortization_title">جدول بازپرداخت</string>
+    <string name="screens_home_tool_amortization_subtitle">برنامه کامل پرداخت اقساط</string>
+    <string name="screens_home_tool_compare_title">مقایسه وام‌ها</string>
+    <string name="screens_home_tool_compare_subtitle">مقایسه هزینه کل وام‌ها در کنار یکدیگر</string>
+    <string name="screens_home_tool_wizard_title">راهنمای دریافت وام</string>
+    <string name="screens_home_tool_wizard_subtitle">برنامه‌ریزی گام‌به‌گام</string>
+    <string name="screens_home_tool_currency_title">نرخ ارز</string>
+    <string name="screens_home_tool_currency_subtitle">نرخ‌های لحظه‌ای ارز</string>
+    <string name="screens_home_tool_history_title">تاریخچه نرخ‌ها</string>
+    <string name="screens_home_tool_history_subtitle">نمودار تاریخی نرخ ارز</string>
+    <string name="screens_home_tool_macro_title">شاخص‌های کلان اقتصادی کشور</string>
+    <string name="screens_home_tool_macro_subtitle">تولید ناخالص داخلی، شاخص قیمت مصرف‌کننده و بیکاری</string>
+
+    <!-- ===== HomeScreen — Empty state ===== -->
+    <string name="screens_home_money_zero">$0.00</string>
+
+    <string name="screens_home_activity_title">فعالیت</string>
+    <string name="screens_home_activity_stats">%1$d مرور در %2$d روز فعال</string>
+    <string name="screens_home_less">کمتر</string>
+    <string name="screens_home_more">بیشتر</string>
+
+    <string name="screens_home_total_flashcards_title">مجموع فلش‌کارت‌ها</string>
+    <string name="screens_home_total_flashcards_description">کارت‌های موجود در مجموعه شما</string>
+
+    <string name="screens_home_new_cards_title">کارت‌های جدید</string>
+    <string name="screens_home_new_cards_description">هنوز مرور نشده‌اند</string>
+
+    <string name="screens_home_learning_title">در حال یادگیری</string>
+    <string name="screens_home_learning_description">کارت‌هایی که در حال یادگیری آن‌ها هستید</string>
+
+    <string name="screens_home_due_for_review_title">آماده مرور</string>
+    <string name="screens_home_due_for_review_description">آماده برای مرور</string>
+
+    <string name="screens_home_mature_cards_title">کارت‌های تثبیت‌شده</string>
+    <string name="screens_home_mature_cards_description">کارت‌هایی که به‌خوبی یاد گرفته‌اید</string>
+
+    <string name="screens_home_recently_added_title">افزوده‌شده‌های اخیر</string>
+    <string name="screens_home_recently_added_description">امروز / ۷ روز گذشته</string>
+    <string name="screens_home_recently_added_value">%1$d / %2$d</string>
+
+    <string name="screens_home_flashcard_library_title">مجموعه فلش‌کارت‌ها</string>
+    <string name="screens_home_flashcard_library_description">نمای کلی مجموعه یادگیری شما</string>
+
+    <!-- Month abbreviations -->
+    <string name="screens_home_month_jan">ژانویه</string>
+    <string name="screens_home_month_feb">فوریه</string>
+    <string name="screens_home_month_mar">مارس</string>
+    <string name="screens_home_month_apr">آوریل</string>
+    <string name="screens_home_month_may">مه</string>
+    <string name="screens_home_month_jun">ژوئن</string>
+    <string name="screens_home_month_jul">ژوئیه</string>
+    <string name="screens_home_month_aug">اوت</string>
+    <string name="screens_home_month_sep">سپتامبر</string>
+    <string name="screens_home_month_oct">اکتبر</string>
+    <string name="screens_home_month_nov">نوامبر</string>
+    <string name="screens_home_month_dec">دسامبر</string>
+
+    <!-- Weekday initials -->
+    <string name="screens_home_weekday_mon">د</string>
+    <string name="screens_home_weekday_tue">س</string>
+    <string name="screens_home_weekday_wed">چ</string>
+    <string name="screens_home_weekday_thu">پ</string>
+    <string name="screens_home_weekday_fri">ج</string>
+    <string name="screens_home_weekday_sat">ش</string>
+    <string name="screens_home_weekday_sun">ی</string>
+
+    <string name="screens_home_today_review_title">مرور امروز</string>
+    <string name="screens_home_today_review_description">نگاهی سریع به یادگیری روزانه شما</string>
+
+    <string name="screens_home_stat_due_reviews_title">مرورهای معوق</string>
+    <string name="screens_home_stat_due_reviews_description">در انتظار مرور</string>
+
+    <string name="screens_home_stat_new_cards_title">کارت‌های جدید</string>
+    <string name="screens_home_stat_new_cards_description">آماده برای یادگیری</string>
+
+    <string name="screens_home_stat_completed_today_title">تکمیل‌شده امروز</string>
+    <string name="screens_home_stat_completed_today_description">مرورهای انجام‌شده</string>
+
+    <string name="screens_home_stat_study_time_title">زمان مطالعه</string>
+    <string name="screens_home_stat_study_time_description">زمان تمرکز امروز</string>
+
+    <string name="screens_home_review_cta_ready_title">آماده‌اید ادامه دهید؟</string>
+    <string name="screens_home_review_cta_streak_title">روند یادگیری خود را حفظ کنید</string>
+    <string name="screens_home_review_cta_due_description">%1$d کارت در انتظار مرور شماست.</string>
+    <string name="screens_home_review_cta_empty_description">کارت‌های خود را مرور کنید و به یادگیری ادامه دهید.</string>
+
+    <string name="screens_home_start_review">شروع مرور</string>
+
+    <string name="screens_home_study_time_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
+    <string name="screens_home_study_time_minutes">%1$d دقیقه</string>
+
+    <string name="screens_home_retry">تلاش مجدد</string>
+    <string name="screens_home_error_preview_message">بارگذاری اطلاعات صفحه اصلی امکان‌پذیر نیست. لطفاً دوباره تلاش کنید.</string>
+
+    <string name="screens_home_review_activity_label">فعالیت مرور</string>
+    <string name="screens_home_today_review_label">مرور امروز</string>
+    <string name="screens_home_flashcard_library_label">مجموعه فلش‌کارت‌ها</string>
+
+    <string name="screens_home_loading">در حال بارگذاری...</string>
+    <string name="screens_home_empty">هنوز داده‌ای در دسترس نیست.</string>
+    <string name="screens_home_section_error">بارگذاری این بخش امکان‌پذیر نیست. لطفاً دوباره تلاش کنید.</string>
+    <string name="screens_home_offline_error">اتصال شبکه وجود ندارد. اتصال خود را بررسی کرده و دوباره تلاش کنید.</string>
+    <string name="screens_home_auth_error">احراز هویت الزامی است. لطفاً دوباره وارد حساب خود شوید.</string>
+
+</resources>

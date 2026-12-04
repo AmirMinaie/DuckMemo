@@ -104,8 +104,14 @@ fun LanguageDialog(
 
 @Composable
 private fun LanguagePanel(currentLanguage: LanguageConfig, onChangeLanguage: (language: LanguageConfig) -> Unit) {
+    val supportedLanguages = listOf(
+        LanguageConfig.DEFAULT,
+        LanguageConfig.PERSIAN,
+        LanguageConfig.ENGLISH,
+    )
+
     Column(Modifier.selectableGroup()) {
-        LanguageConfig.entries.forEach { language ->
+        supportedLanguages.forEach { language ->
             LanguageChooserRow(
                 text = language.text,
                 selected = currentLanguage == language,

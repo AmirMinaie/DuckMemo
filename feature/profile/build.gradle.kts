@@ -21,6 +21,8 @@ kotlin {
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.jetbrains.compose.ui.tooling.preview)
+
         }
     }
 }

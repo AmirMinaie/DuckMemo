@@ -33,13 +33,21 @@ fun KptSnackbarHost(
     )
 }
 
-suspend fun SnackbarHostState.showKptSnackbar(config: SnackbarConfiguration): SnackbarResult {
-    return showSnackbar(
+suspend fun SnackbarHostState.showKptSnackbar(
+    config: SnackbarConfiguration
+): SnackbarResult {
+    val result = showSnackbar(
         message = config.message,
         actionLabel = config.actionLabel,
         duration = config.duration,
         withDismissAction = config.withDismissAction,
     )
+
+    if (result == SnackbarResult.ActionPerformed) {
+        config.onActionClick?.invoke()
+    }
+
+    return result
 }
 
 @Immutable

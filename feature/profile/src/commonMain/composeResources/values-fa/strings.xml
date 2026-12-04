@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+    If a copy of the MPL was not distributed with this file,
+    You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <!-- ============================================================
+         RULE-IMPL-NO-HARDCODED-STRING-001 — feature/profile i18n surface
+         Authored by W2-6 of plan-layer/active/store5-superbrain-v2/.
+         ============================================================ -->
+
+    <string name="screens_profile_local_title">پروفایل</string>
+    <string name="screens_profile_local_message">فلش‌کارت‌های DuckMemo کاملاً روی دستگاه شما اجرا می‌شوند و نیازی به حساب کاربری ندارند.</string>
+
+    <!-- Header -->
+    <string name="screens_home_header_app_name">DuckMemo</string>
+    <string name="screens_home_header_tagline">یاد بگیر، مرور کن، به خاطر بسپار</string>
+
+    <!-- About DuckMemo -->
+    <string name="screens_home_about_duckmemo_title">درباره DuckMemo</string>
+    <string name="screens_home_about_duckmemo_paragraph_welcome">سلام! به DuckMemo خوش آمدید.</string>
+    <string name="screens_home_about_duckmemo_paragraph_learning_philosophy">من DuckMemo را بر اساس یک ایده ساده توسعه می‌دهم: یادگیری فقط به دست آوردن اطلاعات جدید نیست. مرور آموخته‌ها و به خاطر سپردن آن‌ها در طول زمان نیز به همان اندازه اهمیت دارد.</string>
+    <string name="screens_home_about_duckmemo_paragraph_goal">هدف من این است که یادگیری و مرور واژگان و مفاهیم زبانی را ساده‌تر، منظم‌تر و مؤثرتر کنم.</string>
+    <string name="screens_home_about_duckmemo_paragraph_flashcards">با استفاده از فلش‌کارت‌ها می‌توانید واژگان، تعاریف، مثال‌ها، ترکیب‌های رایج کلمات و اطلاعات مربوط به تلفظ را سازمان‌دهی کنید و به‌تدریج دانش خود را گسترش دهید.</string>
+    <string name="screens_home_about_duckmemo_paragraph_work_in_progress">توسعه DuckMemo همچنان ادامه دارد و من همواره به دنبال راه‌هایی برای بهبود آن بر اساس نیازهای واقعی کاربران هستم.</string>
+
+    <!-- About the Developer -->
+    <string name="screens_home_about_developer_title">درباره توسعه‌دهنده</string>
+    <string name="screens_home_about_developer_paragraph_introduction">من امیر مینایی هستم؛ توسعه‌دهنده DuckMemo.</string>
+    <string name="screens_home_about_developer_paragraph_project_motivation">این پروژه فرصتی برای من فراهم کرده است تا ایده‌هایم درباره یادگیری، نرم‌افزار و ابزارهای کاربردی را به محصولی واقعی تبدیل کنم.</string>
+    <string name="screens_home_about_developer_paragraph_development_focus">در توسعه DuckMemo، تلاش می‌کنم علاوه بر امکانات، به کاربردپذیری، سادگی و تجربه کلی یادگیری نیز توجه ویژه‌ای داشته باشم.</string>
+    <string name="screens_home_about_developer_paragraph_vision">از نظر من، DuckMemo چیزی فراتر از مجموعه‌ای از فلش‌کارت‌هاست. این پروژه‌ای پویاست که می‌خواهم با یادگیری، کسب تجربه و دریافت بازخورد کاربران، به بهبود مستمر آن ادامه دهم.</string>
+
+    <!-- Be Part of DuckMemo's Journey -->
+    <string name="screens_home_journey_title">در مسیر رشد DuckMemo همراه باشید</string>
+    <string name="screens_home_journey_paragraph_invitation">چه در حال حاضر از DuckMemo استفاده می‌کنید و چه صرفاً به یادگیری با فلش‌کارت‌ها علاقه‌مند هستید، دیدگاه‌ها و پیشنهادهای شما برای من ارزشمند هستند.</string>
+    <string name="screens_home_journey_paragraph_feedback">بازخوردهای شما می‌توانند به شکل‌گیری آینده برنامه کمک کنند و مسیر توسعه آن را به نیازهای واقعی کاربران نزدیک‌تر سازند.</string>
+
+    <!-- Contact -->
+    <string name="screens_home_contact_title">با من در ارتباط باشید</string>
+    <string name="screens_home_contact_description">برای ارسال پیشنهاد، گزارش اشکال یا مطرح کردن هر موضوعی درباره DuckMemo، می‌توانید با من در ارتباط باشید.</string>
+    <string name="screens_home_contact_email">AmirMinaie1994@gmail.com</string>
+
+    <!-- Footer -->
+    <string name="screens_home_footer_thank_you">از اینکه در مسیر رشد DuckMemo همراه من هستید، سپاسگزارم!</string>
+
+</resources>

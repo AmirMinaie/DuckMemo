@@ -16,8 +16,32 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.ktor.client.core)
+            implementation(libs.korlibs.audio)
+
             api(libs.kermit.logging)
             api(libs.kotlinx.datetime)
+
+            implementation(libs.ksoup)
+
+        }
+
+        androidMain.dependencies {
+            implementation(libs.ktor.client.okhttp)
+        }
+
+        desktopMain.dependencies {
+            implementation(libs.ktor.client.okhttp)
+            implementation(libs.jna.platform)
+
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.turbine)
+            implementation(libs.koin.test)
+
         }
     }
 }

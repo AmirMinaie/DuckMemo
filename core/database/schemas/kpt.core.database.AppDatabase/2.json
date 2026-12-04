@@ -2,11 +2,59 @@
   "formatVersion": 1,
   "database": {
     "version": 2,
-    "identityHash": "88ff1b4d01a02ba79f6e79a26102281c",
+    "identityHash": "6e591c778ee470414b34ee1cc6f7be19",
     "entities": [
       {
-        "tableName": "samples",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL)",
+        "tableName": "store_bookkeeper",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `lastFailedSync` INTEGER NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastFailedSync",
+            "columnName": "lastFailedSync",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      },
+      {
+        "tableName": "framework_fetched_at",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`storeKey` TEXT NOT NULL, `lastFetchedMillis` INTEGER NOT NULL, PRIMARY KEY(`storeKey`))",
+        "fields": [
+          {
+            "fieldPath": "storeKey",
+            "columnName": "storeKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastFetchedMillis",
+            "columnName": "lastFetchedMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "storeKey"
+          ]
+        }
+      },
+      {
+        "tableName": "framework_submit_drafts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `formKey` TEXT NOT NULL, `uniqueKey` TEXT, `payloadJson` TEXT NOT NULL, `status` TEXT NOT NULL, `createdAtMs` INTEGER NOT NULL, `updatedAtMs` INTEGER NOT NULL, `errorMessage` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -15,10 +63,44 @@
             "notNull": true
           },
           {
-            "fieldPath": "name",
-            "columnName": "name",
+            "fieldPath": "formKey",
+            "columnName": "formKey",
             "affinity": "TEXT",
             "notNull": true
+          },
+          {
+            "fieldPath": "uniqueKey",
+            "columnName": "uniqueKey",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payloadJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "createdAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updatedAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorMessage",
+            "columnName": "errorMessage",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -29,57 +111,9 @@
         }
       },
       {
-        "tableName": "exchange_rates",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`baseCurrency` TEXT NOT NULL, `date` TEXT NOT NULL, `ratesJson` TEXT NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`baseCurrency`))",
+        "tableName": "constant",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `caption` TEXT NOT NULL, `type` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdAtMs` INTEGER NOT NULL, `updatedAtMs` INTEGER NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "baseCurrency",
-            "columnName": "baseCurrency",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "date",
-            "columnName": "date",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "ratesJson",
-            "columnName": "ratesJson",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "fetchedAt",
-            "columnName": "fetchedAt",
-            "affinity": "INTEGER",
-            "notNull": true
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": false,
-          "columnNames": [
-            "baseCurrency"
-          ]
-        }
-      },
-      {
-        "tableName": "coin_markets",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `symbol` TEXT NOT NULL, `name` TEXT NOT NULL, `imageUrl` TEXT NOT NULL, `currentPrice` REAL NOT NULL, `marketCap` INTEGER NOT NULL, `marketCapRank` INTEGER NOT NULL, `priceChangePercent24h` REAL NOT NULL, `high24h` REAL NOT NULL, `low24h` REAL NOT NULL, `page` INTEGER NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
-        "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "symbol",
-            "columnName": "symbol",
-            "affinity": "TEXT",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -87,217 +121,561 @@
             "notNull": true
           },
           {
-            "fieldPath": "imageUrl",
-            "columnName": "imageUrl",
+            "fieldPath": "caption",
+            "columnName": "caption",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "currentPrice",
-            "columnName": "currentPrice",
-            "affinity": "REAL",
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "marketCap",
-            "columnName": "marketCap",
+            "fieldPath": "id",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "marketCapRank",
-            "columnName": "marketCapRank",
+            "fieldPath": "createdAtMs",
+            "columnName": "createdAtMs",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "priceChangePercent24h",
-            "columnName": "priceChangePercent24h",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "high24h",
-            "columnName": "high24h",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "low24h",
-            "columnName": "low24h",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "page",
-            "columnName": "page",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "fetchedAt",
-            "columnName": "fetchedAt",
+            "fieldPath": "updatedAtMs",
+            "columnName": "updatedAtMs",
             "affinity": "INTEGER",
             "notNull": true
           }
         ],
         "primaryKey": {
-          "autoGenerate": false,
+          "autoGenerate": true,
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [
+          {
+            "name": "index_constant_name",
+            "unique": true,
+            "columnNames": [
+              "name"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_constant_name` ON `${TABLE_NAME}` (`name`)"
+          }
+        ]
       },
       {
-        "tableName": "coin_detail",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `symbol` TEXT NOT NULL, `imageUrl` TEXT NOT NULL, `currentPrice` REAL NOT NULL, `marketCap` INTEGER NOT NULL, `marketCapRank` INTEGER NOT NULL, `priceChangePercent24h` REAL NOT NULL, `high24h` REAL NOT NULL, `low24h` REAL NOT NULL, `circulatingSupply` REAL NOT NULL, `maxSupply` REAL, `description` TEXT NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "tableName": "flashcard",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`title` TEXT NOT NULL, `definition` TEXT NOT NULL, `example` TEXT NOT NULL, `collocation` TEXT NOT NULL, `pastParticiple` TEXT NOT NULL, `pastTense` TEXT NOT NULL, `pronunciation` TEXT NOT NULL, `pos_id` INTEGER, `type_id` INTEGER, `notion_content` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdAtMs` INTEGER NOT NULL, `updatedAtMs` INTEGER NOT NULL, FOREIGN KEY(`pos_id`) REFERENCES `constant`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`type_id`) REFERENCES `constant`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "definition",
+            "columnName": "definition",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "example",
+            "columnName": "example",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "collocation",
+            "columnName": "collocation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pastParticiple",
+            "columnName": "pastParticiple",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pastTense",
+            "columnName": "pastTense",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pronunciation",
+            "columnName": "pronunciation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "posId",
+            "columnName": "pos_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "typeId",
+            "columnName": "type_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notionContent",
+            "columnName": "notion_content",
+            "affinity": "TEXT"
+          },
           {
             "fieldPath": "id",
             "columnName": "id",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "name",
-            "columnName": "name",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "symbol",
-            "columnName": "symbol",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "imageUrl",
-            "columnName": "imageUrl",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "currentPrice",
-            "columnName": "currentPrice",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "marketCap",
-            "columnName": "marketCap",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "marketCapRank",
-            "columnName": "marketCapRank",
+            "fieldPath": "createdAtMs",
+            "columnName": "createdAtMs",
             "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "priceChangePercent24h",
-            "columnName": "priceChangePercent24h",
-            "affinity": "REAL",
+            "fieldPath": "updatedAtMs",
+            "columnName": "updatedAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_flashcard_title",
+            "unique": true,
+            "columnNames": [
+              "title"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_flashcard_title` ON `${TABLE_NAME}` (`title`)"
+          },
+          {
+            "name": "index_flashcard_pos_id",
+            "unique": false,
+            "columnNames": [
+              "pos_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_flashcard_pos_id` ON `${TABLE_NAME}` (`pos_id`)"
+          },
+          {
+            "name": "index_flashcard_type_id",
+            "unique": false,
+            "columnNames": [
+              "type_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_flashcard_type_id` ON `${TABLE_NAME}` (`type_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "constant",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "pos_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "constant",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "type_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "fileFlashcard",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`flashcard_id` INTEGER NOT NULL, `file_id` INTEGER NOT NULL, `file_name` TEXT, `file_size` INTEGER, `type_id` INTEGER, `title` TEXT, `view_count` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, `waveform` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdAtMs` INTEGER NOT NULL, `updatedAtMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "flashcardId",
+            "columnName": "flashcard_id",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "high24h",
-            "columnName": "high24h",
-            "affinity": "REAL",
+            "fieldPath": "fileId",
+            "columnName": "file_id",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "low24h",
-            "columnName": "low24h",
-            "affinity": "REAL",
+            "fieldPath": "fileName",
+            "columnName": "file_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fileSize",
+            "columnName": "file_size",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "typeId",
+            "columnName": "type_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "viewCount",
+            "columnName": "view_count",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "circulatingSupply",
-            "columnName": "circulatingSupply",
-            "affinity": "REAL",
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "maxSupply",
-            "columnName": "maxSupply",
+            "fieldPath": "waveform",
+            "columnName": "waveform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "createdAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updatedAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_fileFlashcard_flashcard_id",
+            "unique": false,
+            "columnNames": [
+              "flashcard_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fileFlashcard_flashcard_id` ON `${TABLE_NAME}` (`flashcard_id`)"
+          },
+          {
+            "name": "index_fileFlashcard_file_id",
+            "unique": false,
+            "columnNames": [
+              "file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fileFlashcard_file_id` ON `${TABLE_NAME}` (`file_id`)"
+          },
+          {
+            "name": "index_fileFlashcard_type_id",
+            "unique": false,
+            "columnNames": [
+              "type_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fileFlashcard_type_id` ON `${TABLE_NAME}` (`type_id`)"
+          },
+          {
+            "name": "index_fileFlashcard_flashcard_id_file_id",
+            "unique": true,
+            "columnNames": [
+              "flashcard_id",
+              "file_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_fileFlashcard_flashcard_id_file_id` ON `${TABLE_NAME}` (`flashcard_id`, `file_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "reviewFlashcard",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`flashcard_id` INTEGER NOT NULL, `session_id` INTEGER, `quality` INTEGER, `ease_factor` REAL, `interval` INTEGER, `repetitions` INTEGER, `review_date` INTEGER NOT NULL, `thinking_time` INTEGER, `answer_time` INTEGER, `total_time` INTEGER, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdAtMs` INTEGER NOT NULL, `updatedAtMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "flashcardId",
+            "columnName": "flashcard_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "session_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "quality",
+            "columnName": "quality",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "easeFactor",
+            "columnName": "ease_factor",
             "affinity": "REAL"
           },
           {
-            "fieldPath": "description",
-            "columnName": "description",
-            "affinity": "TEXT",
+            "fieldPath": "interval",
+            "columnName": "interval",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "repetitions",
+            "columnName": "repetitions",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reviewDate",
+            "columnName": "review_date",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "fetchedAt",
-            "columnName": "fetchedAt",
+            "fieldPath": "thinkingTime",
+            "columnName": "thinking_time",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "answerTime",
+            "columnName": "answer_time",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "totalTime",
+            "columnName": "total_time",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "createdAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updatedAtMs",
             "affinity": "INTEGER",
             "notNull": true
           }
         ],
         "primaryKey": {
-          "autoGenerate": false,
+          "autoGenerate": true,
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [
+          {
+            "name": "index_reviewFlashcard_flashcard_id",
+            "unique": false,
+            "columnNames": [
+              "flashcard_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_reviewFlashcard_flashcard_id` ON `${TABLE_NAME}` (`flashcard_id`)"
+          },
+          {
+            "name": "index_reviewFlashcard_review_date",
+            "unique": false,
+            "columnNames": [
+              "review_date"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_reviewFlashcard_review_date` ON `${TABLE_NAME}` (`review_date`)"
+          }
+        ]
       },
       {
-        "tableName": "rate_history",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fromCurrency` TEXT NOT NULL, `toCurrency` TEXT NOT NULL, `startDate` TEXT NOT NULL, `endDate` TEXT NOT NULL, `ratesJson` TEXT NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`fromCurrency`, `toCurrency`, `startDate`, `endDate`))",
+        "tableName": "review_session",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `card_ids` TEXT NOT NULL, `current_card_index` INTEGER NOT NULL, `status` TEXT NOT NULL, `card_side` TEXT NOT NULL, `reviewed_count` INTEGER NOT NULL, `skipped_count` INTEGER NOT NULL, `elapsed_seconds` INTEGER NOT NULL, `rating_counts` TEXT NOT NULL, `front_started_at_ms` INTEGER, `front_duration_ms` INTEGER NOT NULL, `back_started_at_ms` INTEGER, `back_duration_ms` INTEGER NOT NULL, `updated_at_ms` INTEGER NOT NULL)",
         "fields": [
           {
-            "fieldPath": "fromCurrency",
-            "columnName": "fromCurrency",
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cardIds",
+            "columnName": "card_ids",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "toCurrency",
-            "columnName": "toCurrency",
+            "fieldPath": "currentCardIndex",
+            "columnName": "current_card_index",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "startDate",
-            "columnName": "startDate",
+            "fieldPath": "cardSide",
+            "columnName": "card_side",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "endDate",
-            "columnName": "endDate",
+            "fieldPath": "reviewedCount",
+            "columnName": "reviewed_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "skippedCount",
+            "columnName": "skipped_count",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "elapsedSeconds",
+            "columnName": "elapsed_seconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ratingCounts",
+            "columnName": "rating_counts",
             "affinity": "TEXT",
             "notNull": true
           },
           {
-            "fieldPath": "ratesJson",
-            "columnName": "ratesJson",
-            "affinity": "TEXT",
+            "fieldPath": "frontStartedAtMs",
+            "columnName": "front_started_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "frontDurationMs",
+            "columnName": "front_duration_ms",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "fetchedAt",
-            "columnName": "fetchedAt",
+            "fieldPath": "backStartedAtMs",
+            "columnName": "back_started_at_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "backDurationMs",
+            "columnName": "back_duration_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updated_at_ms",
             "affinity": "INTEGER",
             "notNull": true
           }
         ],
         "primaryKey": {
-          "autoGenerate": false,
+          "autoGenerate": true,
           "columnNames": [
-            "fromCurrency",
-            "toCurrency",
-            "startDate",
-            "endDate"
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_review_session_status_updated_at_ms",
+            "unique": false,
+            "columnNames": [
+              "status",
+              "updated_at_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_review_session_status_updated_at_ms` ON `${TABLE_NAME}` (`status`, `updated_at_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "file",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`content` BLOB NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdAtMs` INTEGER NOT NULL, `updatedAtMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "content",
+            "columnName": "content",
+            "affinity": "BLOB",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMs",
+            "columnName": "createdAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtMs",
+            "columnName": "updatedAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
           ]
         }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '88ff1b4d01a02ba79f6e79a26102281c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6e591c778ee470414b34ee1cc6f7be19')"
     ]
   }
 }

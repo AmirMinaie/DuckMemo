@@ -13,15 +13,17 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.Dispatchers
 import kpt.core.base.database.AppDatabaseFactory
 import kpt.core.database.AppDatabase
+import kpt.core.database.initialDatabase.InitialDatabaseCallback
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformModule: Module = module {
     single {
-        AppDatabaseFactory(databaseDirName = "MifosDatabase")
+        AppDatabaseFactory(databaseDirName = "DuckMemoDatabase")
             .createDatabase<AppDatabase>(
                 databaseName = AppDatabase.DATABASE_NAME,
             )
+            .addCallback(InitialDatabaseCallback)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .fallbackToDestructiveMigrationOnDowngrade(false)
             .setDriver(BundledSQLiteDriver())

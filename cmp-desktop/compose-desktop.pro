@@ -164,3 +164,12 @@
 }
 
 -keep class * extends androidx.room3.RoomDatabase { <init>(); }
+
+
+# Preserve JNI entry points used by bundled SQLite on Desktop
+-keepclasseswithmembers class androidx.sqlite.driver.bundled.** {
+    native <methods>;
+}
+
+# Keep all bundled SQLite driver classes and members
+-keep class androidx.sqlite.driver.bundled.** { *; }
